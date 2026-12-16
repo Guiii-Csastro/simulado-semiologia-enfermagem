@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Simulado Semiologia · Enfermagem 4º período</title>
-<meta name="claude:search" content="Simulado interativo de Semiologia em Enfermagem com 50 questões de múltipla escolha de a até d, no estilo das atividades da disciplina: abdome, aparelho locomotor, exame neurológico, dor, sistema urinário e genitais, com estudos de caso. Corrige na hora, explica cada alternativa e no fim mostra nota, desempenho por tema, lembretes e gabarito comentado. Parece um caderno de questões ou quiz de revisão para prova.">
+<title>Simulados de Semiologia · Enfermagem 4º período</title>
+<meta name="claude:search" content="Simulados interativos de Semiologia em Enfermagem com 110 questões de múltipla escolha de a até d em três matérias: abdome, aparelho locomotor e neurológico (com dor, urinário e genitais), sinais vitais e tórax. Escolha uma matéria ou faça tudo junto. Corrige na hora, explica cada alternativa e no fim mostra nota, desempenho por matéria e tema, lembretes e gabarito comentado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Spectral:wght@500;600;700&display=swap">
@@ -291,6 +291,30 @@ details.rq .why b{color:var(--ink)}
 .zoomtop button{appearance:none; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.1); color:#fff; font:inherit; font-weight:600; border-radius:10px; padding:9px 14px; cursor:pointer}
 .zoomscroll{flex:1; overflow:auto; -webkit-overflow-scrolling:touch; display:flex; align-items:center}
 .zoomscroll img{display:block; width:820px; max-width:none; height:auto; background:#fff; margin:auto; border-radius:6px}
+.matpick{margin-top:24px; padding:18px}
+.matpick h2{font-family:"Archivo",sans-serif; font-size:13px; font-weight:700; color:var(--ink-faint)}
+.matlist{display:grid; gap:9px; margin-top:12px}
+.mat{position:relative; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:12px; padding:13px 14px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:border-color .15s, background .15s}
+.mat input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+.mat .dot{width:20px; height:20px; border-radius:50%; border:2px solid var(--line-strong); transition:border-color .15s, box-shadow .15s}
+.mat .mtx{min-width:0}
+.mat .mtx b{display:block; font-size:15.5px; font-weight:600; line-height:1.3}
+.mat .mtx small{display:block; font-size:13px; color:var(--ink-faint); line-height:1.4; margin-top:2px}
+.mat .qt{text-align:center; line-height:1.05; min-width:52px}
+.mat .qt b{display:block; font-family:"Spectral",Georgia,serif; font-size:22px; font-weight:700; color:var(--brand-text)}
+.mat .qt small{display:block; font-size:11px; color:var(--ink-faint)}
+.mat.all .qt b{color:var(--copper)}
+@media (hover:hover){.mat:hover{border-color:var(--brand-bright)}}
+.mat.on{border-color:var(--brand-bright); background:var(--surface-3)}
+.mat.on .dot{border-color:var(--brand-bright); box-shadow:inset 0 0 0 3px var(--surface-3), inset 0 0 0 10px var(--brand-bright)}
+.mat:has(input:focus-visible){outline:2.5px solid var(--brand-bright); outline-offset:2px}
+.matpick ~ .scope{margin-top:16px}
+.tpgroup{display:flex; justify-content:space-between; gap:12px; font-size:13px; font-weight:700; color:var(--copper); padding-bottom:8px}
+.tpgroup:not(:first-child){margin-top:20px; padding-top:14px; border-top:1px solid var(--line-strong)}
+.tpgroup + .tprow{border-top:none; padding-top:2px}
+.cheatpart h3{display:none; font-family:"Archivo",sans-serif; font-size:12.5px; font-weight:700; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.05em; margin-top:22px; padding-top:14px; border-top:1px solid var(--line)}
+.cheat.tudo .cheatpart h3{display:block}
+.cheat.tudo .cheatpart:first-of-type h3{margin-top:16px; padding-top:0; border-top:none}
 </style>
 </head><body>
 
@@ -300,11 +324,12 @@ details.rq .why b{color:var(--ink)}
       <div class="sigil">SE</div>
       <div class="txt">
         <b>Simulado · Semiologia em Enfermagem</b>
-        <span id="subtitle">Prof.ª Érika · 4º período</span>
+        <span id="subtitle">Enfermagem · 4º período</span>
       </div>
     </div>
     <div class="grow"></div>
     <div class="counter tnum" id="counter" hidden></div>
+    <button class="iconbtn" id="homeBtn" type="button" aria-label="Escolher outra matéria" title="Escolher outra matéria" hidden><svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="7" height="7" rx="1.8"/><rect x="10" y="1" width="7" height="7" rx="1.8"/><rect x="1" y="10" width="7" height="7" rx="1.8"/><rect x="10" y="10" width="7" height="7" rx="1.8"/></svg></button>
     <button class="iconbtn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">◐</button>
   </div>
   <div class="rail"><i id="rail"></i></div>
@@ -315,11 +340,21 @@ details.rq .why b{color:var(--ink)}
   <section id="screenIntro">
     <div class="hero">
       <span class="tag">Universidade de Itaúna · Enfermagem 4º período</span>
-      <h1>Cinquenta questões no jeito da prof.ª Érika</h1>
-      <p class="lead">Feito para a Nayane estudar. As questões copiam o jeito das atividades da professora (Locomotor e Estudo Dirigido de Abdome) e cobrem o que passou nos slides: abdome, locomotor, neurológico, dor, urinário e genitais.</p>
+      <h1>Semiologia em 110 questões</h1>
+      <p class="lead">Feito para a Nayane estudar. As três matérias da prova estão aqui: escolha uma ou faça tudo junto. Toda alternativa tem explicação, inclusive as erradas.</p>
     </div>
 
-    <div class="card scope">
+    <div class="card matpick">
+      <h2>Escolha a matéria</h2>
+      <div class="matlist" role="radiogroup" aria-label="Matéria">
+      <label class="mat" data-m="sem"><input type="radio" name="mat" value="sem"><span class="dot"></span><span class="mtx"><b>Abdome, locomotor e neuro</b><small>Também dor, urinário e genitais. No jeito das atividades da prof.ª Érika.</small></span><span class="qt"><b>50</b><small>questões</small></span></label>
+      <label class="mat" data-m="sv"><input type="radio" name="mat" value="sv"><span class="dot"></span><span class="mtx"><b>Sinais vitais</b><small>Temperatura, respiração, pulso e pressão arterial.</small></span><span class="qt"><b>30</b><small>questões</small></span></label>
+      <label class="mat" data-m="tx"><input type="radio" name="mat" value="tx"><span class="dot"></span><span class="mtx"><b>Tórax</b><small>Inspeção, palpação, percussão, ausculta e coração.</small></span><span class="qt"><b>30</b><small>questões</small></span></label>
+      <label class="mat all" data-m="tudo"><input type="radio" name="mat" value="tudo"><span class="dot"></span><span class="mtx"><b>Tudo junto</b><small>As três matérias numa prova só, com a nota separada por matéria.</small></span><span class="qt"><b>110</b><small>questões</small></span></label>
+      </div>
+    </div>
+
+    <div class="card scope" data-mat="sem">
       <div class="in">
         <h3><span class="dot"></span>O que cai</h3>
         <ul>
@@ -340,6 +375,66 @@ details.rq .why b{color:var(--ink)}
           <li><b>Slides das aulas</b><span class="grow"></span><span class="when">27</span></li>
         </ul>
         <p class="fineprint" style="margin-top:10px">A professora faz questões diretas, com quatro alternativas (a até d), e estudo de caso com várias perguntas sobre o mesmo paciente. Aqui é igual. As perguntas abertas dela (“O que é...”, “Cite...”) viraram múltipla escolha, e a explicação traz a resposta completa, pronta para escrever na prova. A etiqueta <b style="color:var(--copper)">laranja</b> marca as que saíram das atividades dela.</p>
+      </div>
+    </div>
+
+    <div class="card scope" data-mat="sv" hidden>
+      <div class="in">
+        <h3><span class="dot"></span>O que cai</h3>
+        <ul>
+          <li><b>Visão geral</b><span class="grow"></span><span class="when">2</span></li>
+          <li><b>Temperatura</b><span class="grow"></span><span class="when">4</span></li>
+          <li><b>Respiração</b><span class="grow"></span><span class="when">7</span></li>
+          <li><b>Pulso</b><span class="grow"></span><span class="when">6</span></li>
+          <li><b>Pressão arterial</b><span class="grow"></span><span class="when">8</span></li>
+          <li><b>Caso clínico</b><span class="grow"></span><span class="when">3</span></li>
+        </ul>
+      </div>
+      <div class="out">
+        <h3><span class="dot"></span>De onde saiu</h3>
+        <ul>
+          <li><b>Roteiro de sinais vitais</b><span class="grow"></span><span class="when">6</span></li>
+          <li><b>Material da aula e resumos</b><span class="grow"></span><span class="when">21</span></li>
+          <li><b>Estudo de caso</b><span class="grow"></span><span class="when">3</span></li>
+        </ul>
+        <p class="fineprint" style="margin-top:10px">Os valores seguem o que a professora deu: respiração de <b>16 a 20 irpm</b>, pulso de <b>60 a 100 bpm</b> e a tabela de pressão com pré-hipertensão e graus I, II e III. A etiqueta <b style="color:var(--copper)">laranja</b> marca as perguntas que o roteiro de SV pede (o passo a passo da PA, da respiração e os locais do pulso).</p>
+      </div>
+    </div>
+
+    <div class="card scope" data-mat="tx" hidden>
+      <div class="in">
+        <h3><span class="dot"></span>O que cai</h3>
+        <ul>
+          <li><b>Inspeção</b><span class="grow"></span><span class="when">6</span></li>
+          <li><b>Palpação</b><span class="grow"></span><span class="when">4</span></li>
+          <li><b>Percussão</b><span class="grow"></span><span class="when">4</span></li>
+          <li><b>Ausculta pulmonar</b><span class="grow"></span><span class="when">8</span></li>
+          <li><b>Coração</b><span class="grow"></span><span class="when">5</span></li>
+          <li><b>Caso clínico</b><span class="grow"></span><span class="when">3</span></li>
+        </ul>
+      </div>
+      <div class="out">
+        <h3><span class="dot"></span>De onde saiu</h3>
+        <ul>
+          <li><b>Resumo de tórax (Porto &amp; Porto)</b><span class="grow"></span><span class="when">27</span></li>
+          <li><b>Estudo de caso</b><span class="grow"></span><span class="when">3</span></li>
+        </ul>
+        <p class="fineprint" style="margin-top:10px">O mais importante é saber juntar os achados: o estudo de caso compara <b>derrame pleural</b>, <b>consolidação</b> e <b>pneumotórax</b> pelo frêmito, pela percussão e pela ausculta. Tem também uma figura com os cinco focos de ausculta cardíaca.</p>
+      </div>
+    </div>
+
+    <div class="card scope" data-mat="tudo" hidden>
+      <div class="in">
+        <h3><span class="dot"></span>O que cai</h3>
+        <ul>
+          <li><b>Abdome, locomotor e neuro</b><span class="grow"></span><span class="when">50</span></li>
+          <li><b>Sinais vitais</b><span class="grow"></span><span class="when">30</span></li>
+          <li><b>Tórax</b><span class="grow"></span><span class="when">30</span></li>
+        </ul>
+      </div>
+      <div class="out">
+        <h3><span class="dot"></span>Como funciona</h3>
+        <p class="fineprint" style="margin-top:10px">Com <b>Embaralhar</b> ligado, as questões das três matérias vêm misturadas, como numa prova de verdade. No fim, a nota aparece separada por matéria e por tema. São 110 questões: dá para parar no meio e continuar depois.</p>
       </div>
     </div>
 
@@ -369,7 +464,7 @@ details.rq .why b{color:var(--ink)}
       <button class="btn btn-primary btn-wide" id="startBtn" type="button">Bora, Nayane. 50 questões.</button>
     </div>
 
-    <p class="fineprint">Toda alternativa tem comentário próprio, inclusive as erradas. Quando você marca, aparece por que a certa está certa e onde a sua tropeçou. No fim sai o relatório com o que levar na cabeça, o gabarito comentado e um resumão relâmpago. O progresso fica salvo neste aparelho: dá para parar e continuar depois.</p>
+    <p class="fineprint">Toda alternativa tem comentário próprio, inclusive as erradas. Quando você marca, aparece por que a certa está certa e onde a sua tropeçou. No fim sai o relatório com o que levar na cabeça, o gabarito comentado e um resumão relâmpago. O progresso fica salvo neste aparelho, separado por matéria: dá para parar e continuar depois.</p>
   </section>
 
   <section id="screenQuiz" hidden>
@@ -421,10 +516,10 @@ details.rq .why b{color:var(--ink)}
       <div id="recapList"></div>
     </div>
 
-    <div class="card cheat">
+    <div class="card cheat" id="cheatBox">
       <h2>Resumão relâmpago</h2>
-      <p class="sub">O que está nos slides, em poucas linhas. Para ler na fila da sala.</p>
-      <dl>
+      <p class="sub">O essencial, em poucas linhas. Para ler na fila da sala.</p>
+      <div class="cheatpart" data-cheat="sem"><h3>Abdome, locomotor e neuro</h3><dl>
         <dt>Abdome · ordem e divisão</dt>
         <dd><b>Inspeção → Ausculta → Percussão → Palpação</b> (ausculta antes, porque palpar e percutir mudam os ruídos). Quatro quadrantes ou nove regiões: hipocôndrio D, epigástrio, hipocôndrio E; flanco D, <b>mesogástrio</b>, flanco E; fossa ilíaca D, hipogástrio, fossa ilíaca E.</dd>
         <dt>Abdome · inspeção</dt>
@@ -447,13 +542,42 @@ details.rq .why b{color:var(--ink)}
         <dd>Normal <b>800–2.500 mL/dia</b>. <b>Oligúria &lt; 400</b>; <b>anúria &lt; 50</b>; poliúria (volume); <b>polaciúria</b> (muitas vezes, pouco); nictúria (à noite); enurese (sono, normal até 3 anos); hematúria, piúria, disúria, urgência, hesitação, incontinência. Percussão: <b>sinal de Giordano</b>.</dd>
         <dt>Genitais</dt>
         <dd><b>DNA-HPV</b> é o exame primário; sem HPV, repete em 5 anos. Citopatológico: a cada 3 anos após dois anuais negativos (25–64 anos). Parar após 65 com histórico normal. Distopias: <b>cistocele</b> (bexiga), retocele (reto), prolapso uterino. Masculino: fimose, parafimose, balanopostite, <b>hipospádia</b>, <b>criptorquidia</b>, varicocele, orquite, epididimite. Próstata: MS/INCA 2023 recomenda <b>não rastrear</b> homens sem sintomas.</dd>
-      </dl>
+      </dl></div>
+      <div class="cheatpart" data-cheat="sv" hidden><h3>Sinais vitais</h3><dl>
+        <dt>Temperatura</dt>
+        <dd><b>Febre</b> = aumento de origem <b>endógena</b>. <b>Hipertermia</b> = aumento de origem <b>exógena</b>. <b>Hipotermia</b> = abaixo do normal. Valores: <b>retal &gt; oral &gt; axilar</b>; registrar o local. Afebril = sem febre.</dd>
+        <dt>Respiração</dt>
+        <dd>Normal <b>16 a 20 irpm</b>. Taquipneia (↑), bradipneia (↓), apneia (ausência), <b>dispneia</b> (dificuldade), ortopneia (piora deitado). <b>Amplitude</b>: superficial ou profunda. Técnica: não avisar, contar <b>1 minuto</b>, ciclo = inspiração + expiração.</dd>
+        <dt>Pulso</dt>
+        <dd>Dilatação da artéria pela passagem do sangue. Normal <b>60 a 100 bpm</b>; bradicardia &lt; 60; taquicardia &gt; 100. <b>Ritmo</b>: regular ou irregular. <b>Amplitude</b>: amplo, mediano, pequeno. Indicador e médio, nunca o polegar. Locais: radial, carotídeo, braquial, femoral, poplíteo, tibial posterior, pedioso, temporal.</dd>
+        <dt>Pressão arterial</dt>
+        <dd>Sistólica (contração) × diastólica (relaxamento). <b>Normal</b> até 120 × 80 · <b>Pré-hipertensão</b> 121–139 × 81–89 · <b>Grau I</b> 140–159 × 90–99 · <b>Grau II</b> 160–179 × 100–109 · <b>Grau III</b> ≥ 180 × 110. Desidratação e hemorragia → <b>hipotensão</b>.</dd>
+        <dt>Passo a passo da PA</dt>
+        <dd>Higienizar as mãos → identificar → explicar → repouso → sentado, costas e pés apoiados, pernas descruzadas, braço na altura do coração → manguito adequado → medir → retirar → registrar. Erros: <b>observador</b>, <b>equipamento</b> e <b>paciente</b> (bexiga cheia, café, cigarro, exercício).</dd>
+        <dt>Registro</dt>
+        <dd>Valor + local + característica + termo técnico. Ex.: “T axilar 38,4 °C (febre); FC 112 bpm, regular (taquicardia); FR 24 irpm, superficial (taquipneia); PA 165 × 105 mmHg (hipertensão grau II).”</dd>
+      </dl></div>
+      <div class="cheatpart" data-cheat="tx" hidden><h3>Tórax</h3><dl>
+        <dt>Inspeção</dt>
+        <dd><b>Estática</b>: forma, simetria, deformidades, cicatrizes. <b>Dinâmica</b>: frequência, ritmo, amplitude, expansão, musculatura acessória, <b>tiragem</b>. Tórax em <b>tonel</b> (↑ anteroposterior, DPOC), <b>pectus excavatum</b> (afundado), <b>pectus carinatum</b> (quilha). Kussmaul = profunda, acidose metabólica. Ortopneia = falta de ar ao deitar.</dd>
+        <dt>Palpação</dt>
+        <dd>Expansibilidade (mãos simétricas), sensibilidade, deformidades e <b>FTV</b> (“trinta e três”). <b>Consolidação ↑ FTV</b>; <b>derrame e pneumotórax ↓ FTV</b>.</dd>
+        <dt>Percussão</dt>
+        <dd><b>Som claro pulmonar</b> = normal. <b>Hipersonoridade</b> = mais ar (enfisema, pneumotórax). <b>Timpanismo</b> = musical, sobre o estômago. <b>Submacicez/macicez</b> = denso ou líquido (derrame, consolidação).</dd>
+        <dt>Ausculta pulmonar</dt>
+        <dd>Pela boca, um pouco mais fundo, pontos simétricos, ciclo completo. Normais: <b>murmúrio vesicular</b>, broncovesicular, brônquico. Anormais: <b>estertor</b> = estalo (alvéolo); <b>sibilo</b> = assobio, expiratório (estreitamento, asma); <b>ronco</b> = grave, secreção, muda com tosse; <b>atrito pleural</b> = raspagem; <b>estridor</b> = inspiratório, via aérea alta, emergência; <b>sopro tubário</b> = brônquico na periferia (consolidação).</dd>
+        <dt>Coração</dt>
+        <dd><b>B1</b> = fecha mitral e tricúspide (início da sístole). <b>B2</b> = fecha aórtica e pulmonar (início da diástole). Focos <b>A-P-E-T-M</b>: aórtico 2º EIC D; pulmonar 2º EIC E; Erb 3º EIC E; tricúspide borda esternal E inferior; mitral 5º EIC E hemiclavicular (= ictus cordis). Sopro = fluxo turbulento.</dd>
+        <dt>Juntando os achados</dt>
+        <dd><b>Derrame</b>: macicez, FTV ↓, MV ↓. <b>Consolidação</b>: macicez, FTV ↑, sopro tubário. <b>Pneumotórax</b>: hipersonoridade, FTV ↓, MV abolido.</dd>
+      </dl></div>
     </div>
 
     <div class="endbar">
       <button class="btn btn-ghost" id="redoWrongBtn" type="button">Refazer só as que errei</button>
       <button class="btn btn-primary" id="redoAllBtn" type="button">Refazer tudo</button>
     </div>
+    <button class="btn btn-ghost btn-wide" id="homeBtn2" type="button" style="margin-top:9px">Escolher outra matéria</button>
   </section>
 
 </div>
@@ -463,6 +587,8 @@ details.rq .why b{color:var(--ink)}
 
 <script>
 {
+const D_SEM = (()=>{
+const CASO_TAG = "Caso da idosa com dor nos joelhos";
 const CASO = '<span class="caso"><b>Estudo de caso.</b> Paciente do sexo feminino, 67 anos, relata dor em ambos os joelhos há aproximadamente 5 anos, com piora progressiva. Refere rigidez matinal que melhora após alguns minutos de movimentação. Durante o exame físico, observa-se aumento do volume articular, crepitação durante a movimentação e limitação parcial da flexão dos joelhos.</span>';
 
 const BANCO = [
@@ -1062,6 +1188,867 @@ const TEMAS = ["Abdome","Aparelho locomotor","Neurológico","Dor","Urinário","G
 const KEY = "simulado-semiologia-enf-itauna-v1";
 const SUB0 = "Prof.ª Érika · 4º período";
 const CLASSICAS = [1,7,14,30,35];
+return {BANCO, LEMBRETES, TEMAS, CLASSICAS, ZOA_OK, ZOA_NO, MARCOS, KEY, CASO_TAG};
+})();
+
+const D_SV = (()=>{
+const CASO = '<span class="caso"><b>Estudo de caso.</b> Paciente do sexo masculino, 58 anos, procura a unidade com cansaço e falta de ar há dois dias. Ao exame: consciente, orientado, acianótico. Sinais vitais: T axilar 38,4 °C; FC 112 bpm, pulso radial regular; FR 24 irpm, respiração superficial; PA 165 × 105 mmHg.</span>';
+const CASO_TAG = "Caso do paciente de 58 anos";
+
+const BANCO = [
+{id:1, tema:"Visão geral", fonte:"Roteiro de SV", prof:true,
+ stem:'O roteiro de sinais vitais da aula pede a verificação de quais parâmetros?',
+ alts:[
+  {t:'Peso, altura, IMC e circunferência da cintura.', w:'Isso é antropometria, outra parte da aula.'},
+  {t:'Inspeção, palpação, percussão e ausculta.', w:'Essas são as quatro técnicas do exame físico, não os sinais vitais.'},
+  {t:'Temperatura; respiração (frequência e amplitude); pulso (frequência, ritmo e amplitude); pressão arterial.', w:''},
+  {t:'Nível de consciência, orientação, memória e humor.', w:'Isso é o exame do estado mental.'}
+ ], correta:2,
+ why:'No roteiro de SV aparecem: <b>temperatura</b>, <b>frequência respiratória</b> e <b>amplitude respiratória</b>, <b>pulso</b> (frequência, <b>ritmo</b> e <b>amplitude</b>) e <b>pressão arterial</b>. Em cada um, a prova pode pedir o conceito, o valor normal, os termos das alterações e o passo a passo da verificação.'},
+
+{id:2, tema:"Visão geral", fonte:"Material da aula",
+ stem:'Relacione os termos aos achados. Termos: <b>(1)</b> taquicardia · <b>(2)</b> bradicardia · <b>(3)</b> taquipneia · <b>(4)</b> bradipneia.<br>Achados, nesta ordem: FC 48 bpm — FR 26 irpm — FC 118 bpm — FR 11 irpm.<br>A sequência correta é:',
+ alts:[
+  {t:'1 – 4 – 2 – 3', w:'Ficou tudo invertido: 48 bpm é baixo (bradicardia) e 26 irpm é alto (taquipneia).'},
+  {t:'2 – 4 – 1 – 3', w:'FR 26 está acima de 20: é taquipneia. E FR 11 está abaixo de 16: bradipneia.'},
+  {t:'4 – 3 – 1 – 2', w:'FC é frequência cardíaca, então leva os termos com “cardia”. FC 48 é bradicardia, não bradipneia.'},
+  {t:'2 – 3 – 1 – 4', w:''}
+ ], correta:3,
+ why:'FC 48 → abaixo de 60 → <b>bradicardia (2)</b>. FR 26 → acima de 20 → <b>taquipneia (3)</b>. FC 118 → acima de 100 → <b>taquicardia (1)</b>. FR 11 → abaixo de 16 → <b>bradipneia (4)</b>. Macete: <b>cardia</b> = coração (pulso); <b>pneia</b> = respiração. <b>Taqui</b> = rápido; <b>bradi</b> = lento.'},
+
+{id:3, tema:"Temperatura", fonte:"Material da aula",
+ stem:'Segundo o material da aula, a diferença entre <strong>febre</strong> e <strong>hipertermia</strong> é que:',
+ alts:[
+  {t:'A febre é o aumento da temperatura de origem endógena; a hipertermia é o aumento de origem exógena.', w:''},
+  {t:'A febre é a queda da temperatura; a hipertermia é o aumento.', w:'Queda da temperatura é hipotermia. Febre e hipertermia são, as duas, aumento.'},
+  {t:'São a mesma coisa, só muda o nome.', w:'O material separa as duas pela origem do aumento: de dentro do corpo (endógena) ou de fora (exógena).'},
+  {t:'A febre tem origem exógena; a hipertermia, endógena.', w:'Está invertido.'}
+ ], correta:0,
+ why:'Do caderno: <b>febre</b> = aumento da temperatura corporal de <b>origem endógena</b> (o próprio organismo eleva a temperatura, como numa infecção). <b>Hipertermia</b> = aumento de <b>origem exógena</b> (calor de fora ou dificuldade de perder calor, como numa insolação). <b>Hipotermia</b> = temperatura abaixo do normal.'},
+
+{id:4, tema:"Temperatura", fonte:"Material da aula",
+ stem:'No registro do exame físico geral aparece: “consciente, orientado, eupneico, acianótico, anictérico e <strong>afebril</strong>”. Afebril significa:',
+ alts:[
+  {t:'Com febre baixa.', w:'O prefixo “a-” indica ausência: afebril é sem febre.'},
+  {t:'Sem icterícia.', w:'Sem icterícia é anictérico.'},
+  {t:'Sem febre.', w:''},
+  {t:'Sem cianose.', w:'Sem cianose é acianótico.'}
+ ], correta:2,
+ why:'O caso clínico da aula usa essa linguagem: <i>consciente, orientado, verbalizando, deambulando, eutrófico, hidratado, anictérico, acianótico e afebril</i>. O prefixo indica ausência: <b>a</b>febril (sem febre), <b>a</b>cianótico (sem cianose), <b>an</b>ictérico (sem icterícia). <b>Eupneico</b> = respiração normal, sem esforço.'},
+
+{id:5, tema:"Temperatura", fonte:"Material da aula",
+ stem:'Sobre os locais de verificação da temperatura, é correto afirmar:',
+ alts:[
+  {t:'A temperatura retal normal é sempre menor que a axilar.', w:'É o contrário: a retal é a mais alta, porque é medida numa cavidade fechada, mais perto do centro do corpo.'},
+  {t:'A axilar é a mais usada na rotina e costuma ser a mais baixa; a retal costuma ser a mais alta.', w:''},
+  {t:'O valor é o mesmo em qualquer local, então não precisa registrar onde foi medida.', w:'Cada local tem sua referência. Por isso o registro sempre informa o local (ex.: T axilar).'},
+  {t:'A temperatura oral é a mais alta de todas.', w:'A oral fica no meio, entre a axilar e a retal.'}
+ ], correta:1,
+ why:'Ordem dos valores: <b>retal &gt; oral &gt; axilar</b>. A axilar é a mais usada no dia a dia e é a mais baixa. Por isso se registra o local junto com o valor, por exemplo “T axilar 36,5 °C”.'},
+
+{id:6, tema:"Temperatura", fonte:"Material da aula",
+ stem:'Sobre a febre, assinale a alternativa CORRETA:',
+ alts:[
+  {t:'Febre é sinônimo de hipotermia.', w:'Hipotermia é temperatura abaixo do normal: o oposto da febre.'},
+  {t:'A febre não apresenta diferentes formas de início ou de evolução.', w:'Apresenta: pode começar de forma súbita ou gradual e evoluir de jeitos diferentes. Por isso se pergunta quando começou e como evoluiu.'},
+  {t:'Pele quente ao toque já confirma febre, sem precisar medir.', w:'Pele quente pode ser só calor local, como numa inflamação. Febre se confirma com o termômetro.'},
+  {t:'A febre é a elevação da temperatura corporal e pode ter início súbito ou gradual, com diferentes padrões de evolução.', w:''}
+ ], correta:3,
+ why:'Febre = elevação da temperatura corporal (origem endógena). Na anamnese e no exame, investiga-se <b>início</b> (súbito ou gradual), <b>intensidade</b>, <b>duração</b> e <b>evolução</b>. Pegadinha do resumo de pele: <i>pele quente não confirma febre, assim como pele fria não significa hipotermia</i>.'},
+
+{id:7, tema:"Respiração", fonte:"Material da aula",
+ stem:'Pelo material da aula, a frequência respiratória normal de um adulto em repouso é de:',
+ alts:[
+  {t:'16 a 20 irpm.', w:''},
+  {t:'60 a 100 irpm.', w:'60 a 100 é o valor normal do pulso (bpm), não da respiração.'},
+  {t:'8 a 12 irpm.', w:'Abaixo de 16 o material já considera respiração diminuída (bradipneia).'},
+  {t:'25 a 30 irpm.', w:'Isso já é taquipneia: respiração acelerada.'}
+ ], correta:0,
+ why:'Do caderno: FR normal <b>16 a 20 irpm</b> (incursões respiratórias por minuto). Acima de 20, taquipneia; abaixo de 16, bradipneia. Alguns livros falam em 12 a 20; na prova, use o valor que a professora deu: <b>16 a 20</b>.'},
+
+{id:8, tema:"Respiração", fonte:"Material da aula",
+ stem:'Paciente com FR de <strong>18 irpm</strong> e movimentos respiratórios <strong>profundos</strong>. É correto afirmar que:',
+ alts:[
+  {t:'A frequência está normal e a amplitude está aumentada (respiração profunda).', w:''},
+  {t:'A frequência está aumentada e a amplitude, diminuída.', w:'18 está dentro de 16 a 20: a frequência é normal.'},
+  {t:'Há bradipneia com respiração superficial.', w:'A frequência não está baixa e a respiração não é superficial: o enunciado diz profunda.'},
+  {t:'O paciente está em apneia.', w:'Apneia é ausência de respiração. Ele respira 18 vezes por minuto.'}
+ ], correta:0,
+ why:'<b>Frequência</b> = quantas vezes respira por minuto (cada ciclo = 1 inspiração + 1 expiração). <b>Amplitude</b> = profundidade: <b>superficial</b> ou <b>profunda</b>. São coisas diferentes: dá para ter frequência normal com respiração profunda.'},
+
+{id:9, tema:"Respiração", fonte:"Material da aula",
+ stem:'Paciente com FR de <strong>25 irpm</strong> refere que está com dificuldade para respirar. Os termos que descrevem esses achados são:',
+ alts:[
+  {t:'Bradipneia e apneia.', w:'25 está acima de 20: a frequência está aumentada, não diminuída.'},
+  {t:'Taquicardia e dispneia.', w:'Taquicardia é do coração (FC acima de 100). O número do enunciado é de respiração.'},
+  {t:'Taquipneia e dispneia.', w:''},
+  {t:'Taquipneia e bradicardia.', w:'O enunciado não traz o pulso. A dificuldade para respirar é dispneia.'}
+ ], correta:2,
+ why:'25 irpm está acima de 20 → <b>taquipneia</b>. A queixa de dificuldade para respirar → <b>dispneia</b>. Cuidado: <b>taqui</b>pneia é rápido; <b>dis</b>pneia é difícil.'},
+
+{id:10, tema:"Respiração", fonte:"Material da aula",
+ stem:'Sobre <strong>dispneia</strong> e <strong>taquipneia</strong>, é correto afirmar:',
+ alts:[
+  {t:'São sinônimos.', w:'Não são. Uma é um número (frequência alta); a outra é a dificuldade para respirar.'},
+  {t:'Taquipneia é a ausência de respiração.', w:'Ausência de respiração é apneia.'},
+  {t:'Dispneia é a frequência respiratória abaixo de 16 irpm.', w:'Frequência abaixo de 16 é bradipneia.'},
+  {t:'Dispneia é a sensação de dificuldade para respirar e pode existir mesmo com a frequência respiratória normal.', w:''}
+ ], correta:3,
+ why:'<b>Taquipneia</b> = frequência aumentada (é um número). <b>Dispneia</b> = dificuldade ou desconforto para respirar (o que o paciente sente e o esforço que você vê). Uma pode existir sem a outra. Termos do material: taquipneia, bradipneia, <b>apneia</b> (ausência) e dispneia.'},
+
+{id:11, tema:"Respiração", fonte:"Roteiro de SV", prof:true,
+ stem:'Como deve ser feita a verificação da frequência respiratória?',
+ alts:[
+  {t:'Avisar o paciente de que vai contar a respiração e pedir que respire normalmente.', w:'Quando sabe que está sendo observado, o paciente muda a respiração sem querer. Por isso não se avisa.'},
+  {t:'Higienizar as mãos, deixar o paciente em repouso e observar o tórax discretamente (por exemplo, logo após o pulso, sem avisar), contando por 1 minuto os ciclos (inspiração + expiração) e avaliando também a amplitude.', w:''},
+  {t:'Contar só as inspirações durante 10 segundos e multiplicar por 6, sem observar a amplitude.', w:'Conta-se o ciclo completo por 1 minuto, e a amplitude também precisa ser observada.'},
+  {t:'Colocar o estetoscópio sobre o coração e contar os batimentos.', w:'Isso é a frequência cardíaca, não a respiratória.'}
+ ], correta:1,
+ why:'Passo a passo: higienizar as mãos, paciente em repouso, <b>não avisar</b> (dá para disfarçar mantendo os dedos no pulso), contar os movimentos do tórax por <b>1 minuto</b>, sendo cada ciclo <b>uma inspiração + uma expiração</b>, e avaliar <b>frequência, ritmo e amplitude</b> (superficial ou profunda). Depois, registrar.'},
+
+{id:12, tema:"Respiração", fonte:"Resumo de tórax",
+ stem:'Paciente refere que fica sem ar quando deita e melhora ao sentar ou ficar em pé. Esse sintoma é chamado de:',
+ alts:[
+  {t:'Apneia.', w:'Apneia é parar de respirar.'},
+  {t:'Eupneia.', w:'Eupneia é a respiração normal, sem esforço.'},
+  {t:'Bradipneia.', w:'Bradipneia é frequência baixa. Não tem relação com a posição.'},
+  {t:'Ortopneia.', w:''}
+ ], correta:3,
+ why:'<b>Ortopneia</b> = dispneia ao deitar, que melhora sentado ou em pé (o paciente costuma dormir com vários travesseiros). Outros termos do resumo: <b>tiragem</b> (retração da parede do tórax na inspiração) e <b>respiração de Kussmaul</b> (profunda, ligada à acidose metabólica).'},
+
+{id:13, tema:"Respiração", fonte:"Material da aula",
+ stem:'Na avaliação da respiração, além de contar a frequência, o enfermeiro deve observar:',
+ alts:[
+  {t:'Ritmo, amplitude (superficial ou profunda) e sinais de esforço respiratório.', w:''},
+  {t:'Somente o número de inspirações em 15 segundos.', w:'Conta-se 1 minuto, e não basta o número.'},
+  {t:'A amplitude: amplo, mediano ou pequeno.', w:'Amplo, mediano e pequeno descrevem a amplitude do pulso. Na respiração, a amplitude é superficial ou profunda.'},
+  {t:'Frequência cardíaca e ritmo cardíaco.', w:'Isso é a avaliação do pulso.'}
+ ], correta:0,
+ why:'Como avaliar a respiração: <b>frequência + ritmo + amplitude + sinais de dificuldade</b>. Cuidado com a palavra “amplitude”: na respiração é <b>superficial ou profunda</b>; no pulso é <b>amplo, mediano ou pequeno</b>.'},
+
+{id:14, tema:"Pulso", fonte:"Material da aula",
+ stem:'O pulso arterial corresponde:',
+ alts:[
+  {t:'À contração e ao relaxamento do pulmão.', w:'Pulmão é respiração. Pulso é da artéria.'},
+  {t:'À pressão do sangue na parede da artéria durante o relaxamento do coração.', w:'Isso é a pressão diastólica.'},
+  {t:'À dilatação da artéria provocada pela passagem do sangue a cada batimento.', w:''},
+  {t:'Ao número de respirações por minuto.', w:'Isso é a frequência respiratória.'}
+ ], correta:2,
+ why:'Do material: pulso = <b>dilatação da artéria causada pela passagem do sangue</b>. Avalia-se <b>frequência</b> (bpm), <b>ritmo</b> (regular ou irregular) e <b>amplitude</b> (amplo, mediano ou pequeno).'},
+
+{id:15, tema:"Pulso", fonte:"Material da aula",
+ stem:'Paciente com pulso de <strong>56 bpm</strong>. Esse achado corresponde a:',
+ alts:[
+  {t:'Taquicardia.', w:'Taquicardia é acima de 100 bpm.'},
+  {t:'Bradicardia.', w:''},
+  {t:'Bradipneia.', w:'Bradipneia é respiração lenta. O número aqui é do pulso.'},
+  {t:'Pulso normal.', w:'O normal vai de 60 a 100 bpm. 56 está abaixo.'}
+ ], correta:1,
+ why:'<b>Normal: 60 a 100 bpm</b>. Abaixo de 60 → <b>bradicardia</b>; acima de 100 → <b>taquicardia</b>. Atletas podem ter bradicardia sem doença, mas o termo continua sendo bradicardia.'},
+
+{id:16, tema:"Pulso", fonte:"Material da aula",
+ stem:'Sobre a frequência do pulso, assinale a alternativa <strong>INCORRETA</strong>:',
+ alts:[
+  {t:'O valor normal no adulto é de 60 a 100 bpm.', w:'Essa frase está correta, e a questão pede a incorreta.'},
+  {t:'Abaixo de 60 bpm caracteriza bradicardia.', w:'Essa frase está correta, e a questão pede a incorreta.'},
+  {t:'Além da frequência, avaliam-se o ritmo e a amplitude.', w:'Essa frase está correta, e a questão pede a incorreta.'},
+  {t:'Acima de 100 bpm caracteriza bradicardia.', w:''}
+ ], correta:3,
+ why:'A frase errada é “acima de 100 bpm caracteriza bradicardia”. Acima de 100 é <b>taquicardia</b> (TAQUI = rápido). Bradicardia é abaixo de 60. Em questão de “assinale a INCORRETA”, leia cada alternativa perguntando: isso é verdade?'},
+
+{id:17, tema:"Pulso", fonte:"Material da aula",
+ stem:'Ao palpar o pulso radial, o enfermeiro percebe que os intervalos entre os batimentos são diferentes entre si. Esse achado se refere ao:',
+ alts:[
+  {t:'Ritmo do pulso, que está irregular.', w:''},
+  {t:'Amplitude do pulso, que está pequena.', w:'Amplitude é a intensidade da onda (amplo, mediano, pequeno), não o intervalo entre as batidas.'},
+  {t:'Frequência do pulso, que está aumentada.', w:'Frequência é a quantidade por minuto. Não fala dos intervalos.'},
+  {t:'Pressão diastólica.', w:'Pressão se mede com o esfigmomanômetro, não pela palpação do pulso.'}
+ ], correta:0,
+ why:'<b>Ritmo</b>: regular (intervalos iguais) ou irregular (intervalos diferentes). <b>Amplitude</b>: amplo, mediano ou pequeno. <b>Frequência</b>: batimentos por minuto. As três entram no registro do pulso.'},
+
+{id:18, tema:"Pulso", fonte:"Roteiro de SV", prof:true,
+ stem:'O roteiro pergunta onde se pode verificar o pulso. Qual alternativa relaciona corretamente o pulso e o local?',
+ alts:[
+  {t:'Radial: pescoço; carotídeo: punho; pedioso: virilha.', w:'Trocou: o radial é no punho e o carotídeo no pescoço. Na virilha fica o femoral.'},
+  {t:'Braquial: atrás do joelho; poplíteo: dobra do cotovelo.', w:'Invertido: o braquial é na dobra do cotovelo (onde vai o estetoscópio na PA); o poplíteo é atrás do joelho.'},
+  {t:'Radial: punho; carotídeo: pescoço; pedioso: dorso do pé.', w:''},
+  {t:'Temporal: tornozelo; tibial posterior: têmpora.', w:'O temporal fica na têmpora; o tibial posterior, atrás do maléolo medial (tornozelo).'}
+ ], correta:2,
+ why:'Pulsos do material: <b>radial</b> (punho), <b>carotídeo</b> (pescoço), <b>braquial</b> (dobra do cotovelo), <b>femoral</b> (virilha), <b>poplíteo</b> (atrás do joelho), <b>tibial posterior</b> (atrás do maléolo medial), <b>pedioso</b> (dorso do pé) e <b>temporal</b> (têmpora). O mais usado na rotina é o radial.'},
+
+{id:19, tema:"Pulso", fonte:"Material da aula",
+ stem:'Qual é a técnica correta para verificar o pulso radial?',
+ alts:[
+  {t:'Com as polpas dos dedos indicador e médio sobre a artéria, pressão leve, contando por 1 minuto e observando ritmo e amplitude.', w:''},
+  {t:'Usar o polegar, porque ele tem mais sensibilidade.', w:'O polegar tem pulso próprio e pode confundir a contagem.'},
+  {t:'Pressionar a artéria com força, até o pulso sumir.', w:'Pressão forte demais fecha a artéria e o pulso desaparece.'},
+  {t:'Contar por 5 segundos e multiplicar por 12.', w:'Tempo curto aumenta muito o erro, principalmente se o ritmo for irregular.'}
+ ], correta:0,
+ why:'Passo a passo: higienizar as mãos, explicar, paciente em repouso, palpar com <b>indicador e médio</b> (nunca o polegar), pressão suave, contar <b>1 minuto</b>, avaliar <b>frequência, ritmo e amplitude</b> e registrar. Dica: mantenha os dedos no pulso e já conte a respiração, sem avisar o paciente.'},
+
+{id:20, tema:"Pressão arterial", fonte:"Material da aula",
+ stem:'Na PA de <strong>120 × 80 mmHg</strong>, os números correspondem, respectivamente, a:',
+ alts:[
+  {t:'Pressão diastólica e pressão sistólica.', w:'Está invertido: o número de cima é a sistólica.'},
+  {t:'Frequência cardíaca e frequência respiratória.', w:'PA é pressão, medida em mmHg. Frequências são em bpm e irpm.'},
+  {t:'Pressão sistólica (contração do coração) e pressão diastólica (relaxamento).', w:''},
+  {t:'Pressão máxima do pulmão e pressão mínima do pulmão.', w:'PA é a pressão do sangue nas artérias, não do pulmão.'}
+ ], correta:2,
+ why:'<b>Sistólica</b> (o número de cima) = pressão durante a <b>contração</b> do coração (sístole). <b>Diastólica</b> (o de baixo) = pressão durante o <b>relaxamento</b> (diástole). PA = força do sangue contra a parede da artéria.'},
+
+{id:21, tema:"Pressão arterial", fonte:"Material da aula",
+ stem:'Pela classificação apresentada no material, uma PA de <strong>155 × 95 mmHg</strong> corresponde a:',
+ alts:[
+  {t:'Pré-hipertensão.', w:'Pré-hipertensão vai de 121–139 por 81–89.'},
+  {t:'Hipertensão grau I.', w:''},
+  {t:'Hipertensão grau II.', w:'O grau II começa em 160 por 100.'},
+  {t:'Hipertensão grau III.', w:'O grau III é a partir de 180 por 110.'}
+ ], correta:1,
+ why:'Tabela do material: <b>Normal</b> até 120 × 80 · <b>Pré-hipertensão</b> 121–139 × 81–89 · <b>Grau I</b> 140–159 × 90–99 · <b>Grau II</b> 160–179 × 100–109 · <b>Grau III</b> a partir de 180 × 110. 155 × 95 cai inteira no grau I.'},
+
+{id:22, tema:"Pressão arterial", fonte:"Material da aula",
+ stem:'Pela classificação do material, qual destas pressões corresponde à <strong>hipertensão grau III</strong>?',
+ alts:[
+  {t:'140 × 90 mmHg', w:'140 × 90 já é hipertensão, mas grau I.'},
+  {t:'155 × 100 mmHg', w:'Ainda não chega ao grau III, que começa em 180 × 110.'},
+  {t:'170 × 105 mmHg', w:'Isso é grau II (160–179 × 100–109).'},
+  {t:'185 × 115 mmHg', w:''}
+ ], correta:3,
+ why:'Grau III = <b>a partir de 180 de sistólica ou 110 de diastólica</b>. Graus: I 140–159 × 90–99; II 160–179 × 100–109; III ≥ 180 × ≥ 110.'},
+
+{id:23, tema:"Pressão arterial", fonte:"Material da aula",
+ stem:'PA de <strong>130 × 85 mmHg</strong>, pela classificação do material, é:',
+ alts:[
+  {t:'Normal.', w:'O normal vai até 120 × 80.'},
+  {t:'Hipotensão.', w:'Hipotensão é pressão baixa. 130 × 85 está acima do normal.'},
+  {t:'Hipertensão grau I.', w:'O grau I começa em 140 × 90.'},
+  {t:'Pré-hipertensão.', w:''}
+ ], correta:3,
+ why:'<b>Pré-hipertensão</b> = 121–139 de sistólica e/ou 81–89 de diastólica. Fica entre o normal (até 120 × 80) e o grau I (a partir de 140 × 90).'},
+
+{id:24, tema:"Pressão arterial", fonte:"Roteiro de SV", prof:true,
+ stem:'O roteiro pede: “Descreva os procedimentos recomendados para a medida da pressão arterial.” Qual descrição do preparo do paciente está correta?',
+ alts:[
+  {t:'Paciente sentado após alguns minutos de repouso, costas e pés apoiados, pernas descruzadas, braço apoiado na altura do coração e manguito de tamanho adequado.', w:''},
+  {t:'Paciente em pé, com o braço estendido para baixo, logo depois de subir a escada.', w:'Esforço recente e braço abaixo do coração alteram o valor (costuma dar mais alto).'},
+  {t:'Paciente sentado de pernas cruzadas, conversando para relaxar.', w:'Pernas cruzadas e falar durante a medida aumentam a PA.'},
+  {t:'Qualquer manguito serve, desde que aperte bem o braço.', w:'Manguito pequeno demais dá valor falsamente alto; grande demais, falsamente baixo. Tem que ser do tamanho do braço.'}
+ ], correta:0,
+ why:'Passo a passo da PA: <b>1</b> higienizar as mãos; <b>2</b> identificar o paciente; <b>3</b> explicar o procedimento; <b>4</b> deixar em repouso por alguns minutos; <b>5</b> posicionar: sentado, costas e pés apoiados, pernas descruzadas, braço apoiado na altura do coração; <b>6</b> escolher o manguito adequado; <b>7</b> colocar o manguito; <b>8</b> medir; <b>9</b> retirar o manguito; <b>10</b> informar e registrar.'},
+
+{id:25, tema:"Pressão arterial", fonte:"Roteiro de SV", prof:true,
+ stem:'Coloque em ordem os passos da medida da PA: <b>(1)</b> posicionar o paciente sentado, com o braço apoiado na altura do coração; <b>(2)</b> registrar o valor; <b>(3)</b> higienizar as mãos e explicar o procedimento; <b>(4)</b> colocar o manguito de tamanho adequado; <b>(5)</b> realizar a medida.',
+ alts:[
+  {t:'1 – 3 – 5 – 4 – 2', w:'Higienizar e explicar vem antes de mexer no paciente. E o manguito vai antes de medir.'},
+  {t:'3 – 1 – 4 – 5 – 2', w:''},
+  {t:'3 – 4 – 5 – 1 – 2', w:'O paciente precisa estar posicionado antes de medir. Posicionar depois da medida não adianta.'},
+  {t:'4 – 3 – 1 – 2 – 5', w:'Registrar é sempre o último passo: não dá para registrar antes de medir.'}
+ ], correta:1,
+ why:'Ordem lógica: <b>preparar</b> (higienizar, identificar, explicar) → <b>posicionar</b> (repouso, sentado, braço na altura do coração) → <b>manguito</b> → <b>medir</b> → <b>registrar</b>. Macete: PREPARA → POSICIONA → MANGUITO → MEDE → REGISTRA.'},
+
+{id:26, tema:"Pressão arterial", fonte:"Roteiro de SV", prof:true,
+ stem:'O roteiro também pergunta sobre os problemas que alteram a medida da PA. Qual alternativa traz um erro de cada fonte (observador, equipamento e paciente)?',
+ alts:[
+  {t:'Observador: higienizar as mãos. Equipamento: manguito adequado. Paciente: repouso antes da medida.', w:'Esses são cuidados certos, não problemas.'},
+  {t:'Observador: braço na altura do coração. Equipamento: aparelho calibrado. Paciente: pernas descruzadas.', w:'Também são cuidados certos, não erros.'},
+  {t:'Observador: arredondar o valor ou desinflar rápido demais. Equipamento: manguito de tamanho errado ou aparelho descalibrado. Paciente: bexiga cheia, café, cigarro ou exercício pouco antes.', w:''},
+  {t:'Não existem erros possíveis, porque o aparelho sempre mostra o valor certo.', w:'Vários fatores alteram o resultado. Por isso o roteiro pede que você os conheça.'}
+ ], correta:2,
+ why:'Fontes de erro: <b>observador</b> (posição errada, arredondar, desinflar rápido, não esperar o repouso); <b>equipamento</b> (manguito pequeno ou grande demais, aparelho descalibrado); <b>paciente</b> (bexiga cheia; exercício, café, álcool ou cigarro pouco antes; pernas cruzadas; falar durante a medida).'},
+
+{id:27, tema:"Pressão arterial", fonte:"Material da aula",
+ stem:'Paciente com vômitos e diarreia há dois dias. Que alteração da PA é esperada?',
+ alts:[
+  {t:'Hipertensão, porque o coração bate mais forte.', w:'Perder líquido diminui o volume de sangue, e a pressão cai.'},
+  {t:'Hipotensão, pela perda de líquidos (desidratação).', w:''},
+  {t:'Nenhuma: a PA não muda com perda de líquido.', w:'Muda, sim: menos volume de sangue, menos pressão nas artérias.'},
+  {t:'Hipertensão grau III.', w:'Não há motivo para a pressão subir tanto. A tendência é cair.'}
+ ], correta:1,
+ why:'<b>Desidratação</b> e <b>hemorragia</b> diminuem o volume de sangue → <b>hipotensão</b>. Cuidado para não decorar trocado: desidratação e hemorragia levam a <b>hipo</b>tensão, não a hipertensão.'},
+
+{id:28, tema:"Caso clínico", fonte:"Estudo de caso", casoTag:CASO_TAG,
+ stem: CASO + 'Como se classificam o pulso e a respiração do paciente?',
+ alts:[
+  {t:'Bradicardia e taquipneia.', w:'112 bpm está acima de 100: é taquicardia.'},
+  {t:'Pulso e respiração normais.', w:'FC acima de 100 e FR acima de 20 não são normais.'},
+  {t:'Taquicardia e taquipneia, com respiração profunda.', w:'O caso diz respiração superficial.'},
+  {t:'Taquicardia e taquipneia, com respiração de amplitude superficial.', w:''}
+ ], correta:3,
+ why:'FC 112 → acima de 100 → <b>taquicardia</b> (pulso regular). FR 24 → acima de 20 → <b>taquipneia</b>, e a amplitude é <b>superficial</b>. A falta de ar que ele relata é <b>dispneia</b>.'},
+
+{id:29, tema:"Caso clínico", fonte:"Estudo de caso", casoTag:CASO_TAG,
+ stem: CASO + 'Pela classificação do material, a PA do paciente é:',
+ alts:[
+  {t:'Pré-hipertensão.', w:'Pré-hipertensão vai só até 139 × 89.'},
+  {t:'Hipertensão grau I.', w:'O grau I vai até 159 × 99.'},
+  {t:'Hipertensão grau II.', w:''},
+  {t:'Hipertensão grau III.', w:'O grau III começa em 180 × 110.'}
+ ], correta:2,
+ why:'165 × 105 → sistólica entre 160 e 179 e diastólica entre 100 e 109 → <b>hipertensão grau II</b>.'},
+
+{id:30, tema:"Caso clínico", fonte:"Estudo de caso", casoTag:CASO_TAG,
+ stem: CASO + 'Qual registro de enfermagem dos sinais vitais está correto?',
+ alts:[
+  {t:'“Paciente afebril, eupneico e normotenso.”', w:'Contradiz os valores: ele tem febre, taquipneia e PA alta.'},
+  {t:'“T axilar 38,4 °C (febre); FC 112 bpm, pulso regular (taquicardia); FR 24 irpm, superficial (taquipneia); PA 165 × 105 mmHg (hipertensão grau II). Refere dispneia.”', w:''},
+  {t:'“T 38,4 °C (hipotermia); FC 112 bpm (bradicardia); FR 24 irpm (bradipneia).”', w:'Os termos estão todos trocados: é febre, taquicardia e taquipneia.'},
+  {t:'“Paciente com pneumonia e crise hipertensiva.”', w:'O registro de enfermagem descreve os achados; não coloca diagnóstico médico.'}
+ ], correta:1,
+ why:'Registro bom traz o <b>valor</b>, o <b>local</b> quando importa (T axilar), as <b>características</b> (pulso regular, respiração superficial) e o <b>termo técnico</b> de cada alteração, mais o que o paciente refere. Sem diagnóstico médico.'}
+];
+
+const LEMBRETES = {
+  1:"Sinais vitais do roteiro: temperatura; respiração (frequência e amplitude); pulso (frequência, ritmo e amplitude); pressão arterial.",
+  2:"“Cardia” = coração; “pneia” = respiração. Taqui = rápido; bradi = lento. FC 48 bradicardia, FR 26 taquipneia, FC 118 taquicardia, FR 11 bradipneia.",
+  3:"Febre = aumento de origem endógena. Hipertermia = aumento de origem exógena. Hipotermia = temperatura abaixo do normal.",
+  4:"Afebril = sem febre. Acianótico = sem cianose. Anictérico = sem icterícia. Eupneico = respiração normal.",
+  5:"Temperatura: retal > oral > axilar. Sempre registrar o local (ex.: T axilar).",
+  6:"Febre pode ter início súbito ou gradual e evoluções diferentes. Pele quente não confirma febre: mede com termômetro.",
+  7:"FR normal (material da aula): 16 a 20 irpm.",
+  8:"Frequência = quantas vezes. Amplitude = profundidade (superficial ou profunda).",
+  9:"FR 25 + dificuldade para respirar = taquipneia + dispneia.",
+  10:"Taquipneia é número alto; dispneia é dificuldade para respirar. Uma pode existir sem a outra.",
+  11:"FR: mãos higienizadas, paciente em repouso, não avisar (dedos no pulso), contar 1 minuto, ciclo = inspiração + expiração, avaliar amplitude.",
+  12:"Ortopneia = falta de ar ao deitar, melhora sentado. Tiragem = retração da parede na inspiração.",
+  13:"Amplitude da respiração: superficial ou profunda. Amplitude do pulso: amplo, mediano ou pequeno.",
+  14:"Pulso = dilatação da artéria pela passagem do sangue. Avaliar frequência, ritmo e amplitude.",
+  15:"Pulso normal 60 a 100 bpm. Abaixo de 60 bradicardia; acima de 100 taquicardia.",
+  16:"Acima de 100 bpm é TAQUIcardia. Em “assinale a incorreta”, teste cada frase.",
+  17:"Ritmo = intervalos (regular ou irregular). Amplitude = intensidade. Frequência = bpm.",
+  18:"Pulsos: radial (punho), carotídeo (pescoço), braquial (cotovelo), femoral (virilha), poplíteo (joelho), tibial posterior (maléolo), pedioso (dorso do pé), temporal.",
+  19:"Pulso: indicador e médio, nunca o polegar; pressão leve; contar 1 minuto.",
+  20:"PA: número de cima = sistólica (contração); de baixo = diastólica (relaxamento).",
+  21:"Normal até 120×80 · Pré 121–139×81–89 · Grau I 140–159×90–99 · Grau II 160–179×100–109 · Grau III ≥180×110.",
+  22:"Grau III = a partir de 180 de sistólica ou 110 de diastólica.",
+  23:"130 × 85 = pré-hipertensão (121–139 × 81–89).",
+  24:"PA: repouso, sentado, costas e pés apoiados, pernas descruzadas, braço na altura do coração, manguito do tamanho certo.",
+  25:"Ordem da PA: prepara → posiciona → manguito → mede → registra.",
+  26:"Erros da PA: observador (arredondar, desinflar rápido), equipamento (manguito errado, descalibrado), paciente (bexiga cheia, café, cigarro, exercício).",
+  27:"Desidratação e hemorragia → HIPOtensão.",
+  28:"No caso: FC 112 taquicardia; FR 24 taquipneia superficial; falta de ar = dispneia.",
+  29:"165 × 105 = hipertensão grau II.",
+  30:"Registro: valor + local + característica + termo técnico + queixa. Sem diagnóstico médico."
+};
+
+const ZOA_OK = [
+  "Isso! Sinais vitais estáveis.",
+  "Acertou na mosca.",
+  "Pulso firme, resposta certa.",
+  "Normotensa e certeira.",
+  "Mandou bem. Próxima!",
+  "Eupneica de tanto acertar.",
+  "Certíssimo. Pode registrar.",
+  "Boa! Ritmo regular.",
+  "Acertou. Afebril e tranquila.",
+  "Isso aí, enfermeira!"
+];
+const ZOA_NO = [
+  "Ops. Melhor errar aqui do que na prova.",
+  "Quase. Lê a explicação com calma.",
+  "Essa deu taquicardia. Respira e segue.",
+  "Errou, mas agora você não esquece.",
+  "Calma, a professora não viu.",
+  "Caiu na pegadinha. Todo mundo cai.",
+  "Não foi dessa vez. Guarda essa.",
+  "Errar no simulado é de graça.",
+  "Tropeçou. Levanta que tem mais.",
+  "Pressão subiu? Lê e segue."
+];
+const MARCOS = {
+  3:"🔥 Três seguidas.",
+  5:"🔥 Cinco na sequência. Tá voando.",
+  7:"😎 Sete seguidas. Sinais vitais estáveis.",
+  10:"🏆 Dez seguidas. Pressão 120 × 80.",
+  15:"🚀 Quinze seguidas. Isso é plantão de respeito.",
+  20:"👑 Vinte seguidas. A prova que lute."
+};
+
+const LETRAS = ["A","B","C","D"];
+const TEMAS = ["Visão geral","Temperatura","Respiração","Pulso","Pressão arterial","Caso clínico"];
+const KEY = "simulado-sinais-vitais-enf-itauna-v1";
+const SUB0 = "Semiologia · 4º período";
+const CLASSICAS = [3,7,13,21,25];
+return {BANCO, LEMBRETES, TEMAS, CLASSICAS, ZOA_OK, ZOA_NO, MARCOS, KEY, CASO_TAG};
+})();
+
+const D_TX = (()=>{
+const CASO = '<span class="caso"><b>Estudo de caso.</b> Paciente de 45 anos, internado com falta de ar há uma semana. No exame da base do hemitórax direito: expansibilidade diminuída, frêmito toracovocal diminuído, macicez à percussão e murmúrio vesicular diminuído.</span>';
+const CASO_TAG = "Caso do paciente de 45 anos";
+
+function figFocos(comNomes){
+  const ribsL = [120,170,220,270,320,370].map(y=>'<line x1="280" y1="'+y+'" x2="100" y2="'+(y+12)+'" stroke="#9FB3B0" stroke-width="2"/>').join("");
+  const ribsR = [120,170,220,270,320,370].map(y=>'<line x1="320" y1="'+y+'" x2="500" y2="'+(y+12)+'" stroke="#9FB3B0" stroke-width="2"/>').join("");
+  const eic = [1,2,3,4,5].map(n=>'<text x="112" y="'+(161+(n-1)*50)+'" font-size="15" fill="#5E7370" font-family="Arial">'+n+'º EIC</text>').join("");
+  const pts = [
+    {n:1, x:258, y:196, nome:"Aórtico", tx:150, ty:203, anchor:"end"},
+    {n:2, x:342, y:196, nome:"Pulmonar", tx:366, ty:201, anchor:"start"},
+    {n:3, x:342, y:246, nome:"Erb (aórtico acessório)", tx:366, ty:251, anchor:"start"},
+    {n:4, x:332, y:296, nome:"Tricúspide", tx:356, ty:301, anchor:"start"},
+    {n:5, x:420, y:352, nome:"Mitral", tx:444, ty:357, anchor:"start"}
+  ];
+  const dots = pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="15" fill="#C2462C" stroke="#fff" stroke-width="2.5"/><text x="'+p.x+'" y="'+(p.y+5.5)+'" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Arial">'+p.n+'</text>').join("");
+  const nomes = comNomes ? pts.map(p=>'<text x="'+(p.anchor==="end"?p.x-22:p.tx)+'" y="'+(p.anchor==="end"?p.y+5:p.ty)+'" font-size="15" font-weight="bold" fill="#0A3F3C" stroke="#fff" stroke-width="5" paint-order="stroke" text-anchor="'+p.anchor+'" font-family="Arial">'+p.nome+'</text>').join("") : "";
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480">'
+   + '<rect width="600" height="480" fill="#ffffff"/>'
+   + '<path d="M255,82 C258,48 342,48 345,82" fill="none" stroke="#6F8784" stroke-width="2.5"/>'
+   + '<path d="M150,84 C110,90 82,112 72,150 L62,468 M450,84 C490,90 518,112 528,150 L538,468" fill="none" stroke="#6F8784" stroke-width="2.5"/>'
+   + '<line x1="292" y1="104" x2="160" y2="92" stroke="#6F8784" stroke-width="4" stroke-linecap="round"/>'
+   + '<line x1="308" y1="104" x2="440" y2="92" stroke="#6F8784" stroke-width="4" stroke-linecap="round"/>'
+   + ribsL + ribsR
+   + '<rect x="280" y="100" width="40" height="235" rx="10" fill="#EEF3F2" stroke="#6F8784" stroke-width="2"/>'
+   + '<path d="M288,335 L312,335 L300,362 Z" fill="#EEF3F2" stroke="#6F8784" stroke-width="2"/>'
+   + '<line x1="420" y1="92" x2="420" y2="460" stroke="#1A8C83" stroke-width="2" stroke-dasharray="7 6"/>'
+   + '<text x="426" y="458" font-size="14" fill="#1A8C83" font-family="Arial">linha hemiclavicular E</text>'
+   + '<text x="20" y="30" font-size="16" font-weight="bold" fill="#0A3F3C" font-family="Arial">DIREITA do paciente</text>'
+   + '<text x="580" y="30" font-size="16" font-weight="bold" fill="#0A3F3C" text-anchor="end" font-family="Arial">ESQUERDA do paciente</text>'
+   + eic + dots + nomes
+   + '</svg>';
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+const BANCO = [
+{id:1, tema:"Inspeção", fonte:"Porto & Porto · Tórax",
+ stem:'Na inspeção do tórax, o que se avalia na inspeção <strong>dinâmica</strong>?',
+ alts:[
+  {t:'Formato, simetria, cicatrizes e deformidades da parede.', w:'Isso é inspeção estática: o tórax parado.'},
+  {t:'Frequência, ritmo e amplitude da respiração, simetria da expansão, uso de musculatura acessória e tiragem.', w:''},
+  {t:'As vibrações da voz sentidas com a mão.', w:'O frêmito toracovocal é avaliado na palpação.'},
+  {t:'O som produzido pelos golpes dos dedos.', w:'Isso é percussão.'}
+ ], correta:1,
+ why:'<b>Estática</b> (tórax em repouso): formato e simetria, deformidades, abaulamentos e retrações, lesões e cicatrizes, alterações da coluna. <b>Dinâmica</b> (tórax respirando): frequência, ritmo e profundidade, simetria da expansão, <b>musculatura acessória</b>, retrações (<b>tiragem</b>) e sinais de esforço.'},
+
+{id:2, tema:"Inspeção", fonte:"Porto & Porto · Tórax",
+ stem:'Paciente com doença pulmonar obstrutiva crônica (DPOC) apresenta <strong>aumento do diâmetro anteroposterior</strong> do tórax. Esse formato é chamado de:',
+ alts:[
+  {t:'Pectus excavatum.', w:'É o peito escavado: depressão da parte da frente do tórax.'},
+  {t:'Pectus carinatum.', w:'É o peito em quilha (de pombo): esterno projetado para a frente.'},
+  {t:'Tórax em tonel.', w:''},
+  {t:'Tórax normal.', w:'No tórax normal, a largura de um lado ao outro é maior que a profundidade de frente para trás.'}
+ ], correta:2,
+ why:'<b>Tórax em tonel</b> = aumento do diâmetro anteroposterior, comum nas doenças pulmonares obstrutivas crônicas (como o enfisema). <b>Pectus excavatum</b> = afundado. <b>Pectus carinatum</b> = projetado para a frente (quilha, peito de pombo).'},
+
+{id:3, tema:"Inspeção", fonte:"Porto & Porto · Tórax",
+ stem:'Criança com o esterno projetado para a frente, lembrando a quilha de um barco. O formato do tórax é:',
+ alts:[
+  {t:'Pectus carinatum (peito em quilha ou de pombo).', w:''},
+  {t:'Pectus excavatum.', w:'O excavatum é o contrário: o esterno afunda.'},
+  {t:'Tórax em tonel.', w:'O tonel é aumento do diâmetro anteroposterior do tórax todo, não só o esterno projetado.'},
+  {t:'Escoliose.', w:'Escoliose é desvio lateral da coluna, não do esterno.'}
+ ], correta:0,
+ why:'Macete: <b>carinatum</b> lembra “carina”, a quilha do barco, que vai para a frente. <b>Excavatum</b> lembra “escavado”, afundado.'},
+
+{id:4, tema:"Inspeção", fonte:"Porto & Porto · Tórax",
+ stem:'Na inspeção dinâmica, o enfermeiro observa <strong>retração</strong> dos espaços entre as costelas durante a inspiração, com esforço respiratório. Esse achado é a:',
+ alts:[
+  {t:'Ortopneia.', w:'Ortopneia é falta de ar ao deitar, que melhora sentado.'},
+  {t:'Eupneia.', w:'Eupneia é respiração normal, sem esforço.'},
+  {t:'Tiragem.', w:''},
+  {t:'Bradipneia.', w:'Bradipneia é frequência baixa, não retração da parede.'}
+ ], correta:2,
+ why:'<b>Tiragem</b> = retração de partes da parede torácica durante a inspiração (entre as costelas, abaixo delas ou na fúrcula). É sinal de esforço respiratório, junto com o uso de musculatura acessória.'},
+
+{id:5, tema:"Inspeção", fonte:"Porto & Porto · Tórax",
+ stem:'Paciente diabético descompensado, com respiração <strong>profunda</strong> e ampla. Pelo resumo, esse padrão é a respiração de:',
+ alts:[
+  {t:'Eupneia: respiração normal.', w:'Eupneia é tranquila e sem esforço. Respiração profunda e ampla nesse contexto não é normal.'},
+  {t:'Apneia.', w:'Apneia é ausência de respiração.'},
+  {t:'Ortopneia.', w:'Ortopneia depende da posição: piora ao deitar.'},
+  {t:'Kussmaul, associada à acidose metabólica.', w:''}
+ ], correta:3,
+ why:'Tabela de termos do resumo: eupneia (tranquila), taquipneia (↑ frequência), bradipneia (↓), apneia (ausência), dispneia (dificuldade), ortopneia (dispneia ao deitar), tiragem (retração na inspiração) e <b>respiração de Kussmaul</b> (profunda, ligada à <b>acidose metabólica</b>, como na cetoacidose diabética).'},
+
+{id:6, tema:"Inspeção", fonte:"Porto & Porto · Tórax",
+ stem:'Na inspeção, o enfermeiro nota as pontas dos dedos alargadas e as unhas curvas (<strong>baqueteamento digital</strong>). Sobre esse achado, é correto afirmar:',
+ alts:[
+  {t:'É sinal de infecção aguda da pele.', w:'O baqueteamento se forma devagar, em doenças crônicas.'},
+  {t:'Pode estar associado a doenças crônicas, inclusive pulmonares e cardíacas, mas sozinho não define um diagnóstico.', w:''},
+  {t:'Confirma o diagnóstico de asma.', w:'Nenhum achado isolado confirma diagnóstico.'},
+  {t:'Não tem relação com o tórax nem com o coração.', w:'Tem: aparece em várias doenças pulmonares e cardíacas crônicas.'}
+ ], correta:1,
+ why:'Do resumo de pele e anexos: <i>alterações ungueais, como baqueteamento digital, podem estar associadas a doenças crônicas, inclusive algumas condições pulmonares e cardíacas</i>, mas não bastam sozinhas para definir uma doença.'},
+
+{id:7, tema:"Palpação", fonte:"Porto & Porto · Tórax",
+ stem:'O frêmito toracovocal (FTV) é:',
+ alts:[
+  {t:'O som ouvido com o estetoscópio sobre a traqueia.', w:'Isso é o som traqueal/brônquico da ausculta.'},
+  {t:'O ruído de atrito entre as pleuras.', w:'Atrito pleural é um ruído da ausculta.'},
+  {t:'A retração dos espaços intercostais na inspiração.', w:'Isso é tiragem.'},
+  {t:'A vibração sentida pela mão do examinador quando o paciente fala, por exemplo repetindo “trinta e três”.', w:''}
+ ], correta:3,
+ why:'FTV = vibração da voz transmitida pelo pulmão até a parede do tórax, sentida com a <b>mão</b> (palpação). Pede-se que o paciente repita “trinta e três”, comparando pontos simétricos dos dois lados.'},
+
+{id:8, tema:"Palpação", fonte:"Porto & Porto · Tórax",
+ stem:'FTV <strong>aumentado</strong> em uma região do pulmão sugere:',
+ alts:[
+  {t:'Derrame pleural.', w:'Líquido entre a pleura e o pulmão abafa a vibração: o FTV diminui.'},
+  {t:'Consolidação pulmonar (como na pneumonia), com brônquio pérvio.', w:''},
+  {t:'Pneumotórax.', w:'Ar no espaço pleural também diminui o FTV.'},
+  {t:'Pulmão normal.', w:'O normal é FTV presente e simétrico, não aumentado numa região.'}
+ ], correta:1,
+ why:'Tecido mais denso (consolidado) <b>conduz melhor</b> a vibração, desde que o brônquio esteja aberto. Macete do resumo: <b>consolidação aumenta o FTV; ar ou líquido no espaço pleural diminuem</b>.'},
+
+{id:9, tema:"Palpação", fonte:"Porto & Porto · Tórax",
+ stem:'Como se avalia a expansibilidade torácica?',
+ alts:[
+  {t:'Com as mãos posicionadas de forma simétrica no tórax, observando se os dois lados se expandem igualmente na inspiração.', w:''},
+  {t:'Percutindo o tórax de cima para baixo.', w:'Percussão avalia o som, não a expansão.'},
+  {t:'Auscultando os focos cardíacos.', w:'Focos cardíacos são da ausculta do coração.'},
+  {t:'Pedindo que o paciente prenda a respiração por 1 minuto.', w:'Para avaliar a expansão, o paciente precisa respirar fundo, não prender o ar.'}
+ ], correta:0,
+ why:'Expansibilidade: mãos simétricas no tórax, paciente inspira fundo, observa-se se os dois lados se movem igual. <b>Diminuída de um lado só</b> pode ocorrer no pneumotórax, no derrame pleural ou na obstrução brônquica.'},
+
+{id:10, tema:"Palpação", fonte:"Porto & Porto · Tórax",
+ stem:'O que se avalia na <strong>palpação</strong> do tórax?',
+ alts:[
+  {t:'Som claro pulmonar, timpanismo e macicez.', w:'Esses são sons da percussão.'},
+  {t:'Murmúrio vesicular e ruídos adventícios.', w:'Esses são achados da ausculta.'},
+  {t:'Expansibilidade, sensibilidade (dor), deformidades e frêmito toracovocal.', w:''},
+  {t:'Apenas o formato do tórax, só olhando.', w:'Olhar é inspeção.'}
+ ], correta:2,
+ why:'Resumo: <i>a palpação ajuda a avaliar expansão, sensibilidade, deformidades e vibrações transmitidas pela voz</i>. Cada técnica tem seu papel: inspeção olha, palpação toca, percussão bate, ausculta ouve.'},
+
+{id:11, tema:"Percussão", fonte:"Porto & Porto · Tórax",
+ stem:'Sobre áreas de pulmão normalmente aeradas, a percussão produz:',
+ alts:[
+  {t:'Macicez.', w:'Macicez é som seco, de tecido denso ou líquido.'},
+  {t:'Hipersonoridade.', w:'Hipersonoridade é mais intensa e prolongada que o normal: excesso de ar.'},
+  {t:'Som claro pulmonar.', w:''},
+  {t:'Timpanismo.', w:'Timpanismo é som musical de cavidade com ar, como sobre o estômago.'}
+ ], correta:2,
+ why:'<b>Som claro pulmonar</b> = o normal do pulmão aerado. Pegadinha do resumo: <i>não confunda o som claro pulmonar normal com a hipersonoridade</i>.'},
+
+{id:12, tema:"Percussão", fonte:"Porto & Porto · Tórax",
+ stem:'Na percussão do tórax, o examinador encontra <strong>hipersonoridade</strong> em uma região. Esse som sugere:',
+ alts:[
+  {t:'Aumento de ar, como no enfisema ou no pneumotórax.', w:''},
+  {t:'Líquido no espaço pleural.', w:'Líquido dá macicez.'},
+  {t:'Consolidação pulmonar.', w:'Consolidação é tecido mais denso: dá macicez ou submacicez.'},
+  {t:'Pulmão normal.', w:'O normal é som claro pulmonar.'}
+ ], correta:0,
+ why:'Regra da percussão: <b>mais ar → hipersonoridade</b> (enfisema, pneumotórax); <b>mais denso ou líquido → submacicez ou macicez</b> (derrame, consolidação).'},
+
+{id:13, tema:"Percussão", fonte:"Porto & Porto · Tórax",
+ stem:'Som de <strong>macicez</strong> na percussão de uma área do pulmão está associado a:',
+ alts:[
+  {t:'Excesso de ar na região.', w:'Excesso de ar dá hipersonoridade.'},
+  {t:'Ventilação normal.', w:'O normal é som claro pulmonar.'},
+  {t:'Broncoespasmo exclusivamente.', w:'Broncoespasmo dá sibilos na ausculta, não macicez.'},
+  {t:'Maior densidade dos tecidos ou presença de líquido, como no derrame pleural ou na consolidação.', w:''}
+ ], correta:3,
+ why:'Submacicez ou macicez = sons menos ressonantes, ligados a <b>maior densidade</b> ou <b>líquido</b>. Para diferenciar derrame de consolidação, olhe o FTV: no derrame diminui; na consolidação aumenta.'},
+
+{id:14, tema:"Percussão", fonte:"Porto & Porto · Tórax",
+ stem:'Percutindo abaixo do pulmão, no lado esquerdo, sobre o estômago, o som esperado é:',
+ alts:[
+  {t:'Macicez.', w:'O estômago tem ar: o som é musical, não seco.'},
+  {t:'Timpanismo.', w:''},
+  {t:'Som claro pulmonar.', w:'Ali já não é pulmão: é o espaço do estômago.'},
+  {t:'Atrito pleural.', w:'Atrito pleural é ruído da ausculta, não som de percussão.'}
+ ], correta:1,
+ why:'<b>Timpanismo</b> = som musical, como percutir uma cavidade com ar; é o típico sobre o <b>espaço gástrico</b>. Sons da percussão: som claro pulmonar, hipersonoridade, timpanismo, submacicez e macicez.'},
+
+{id:15, tema:"Ausculta pulmonar", fonte:"Porto & Porto · Tórax",
+ stem:'Como deve ser feita a ausculta pulmonar?',
+ alts:[
+  {t:'Ouvir só o lado em que o paciente sente dor.', w:'Sempre se comparam os dois lados, em pontos simétricos.'},
+  {t:'Paciente respirando rápido pelo nariz, para ir mais depressa.', w:'Respiração rápida cansa e confunde o som. Pede-se pela boca, um pouco mais profundo, sem esforço.'},
+  {t:'Sobre a roupa, para não incomodar o paciente.', w:'A roupa faz ruído e abafa o som. Ausculta-se sobre a pele.'},
+  {t:'Paciente respirando pela boca, um pouco mais profundo que o normal, comparando pontos simétricos dos dois lados e ouvindo um ciclo completo em cada ponto.', w:''}
+ ], correta:3,
+ why:'Do resumo: <i>paciente em posição adequada, respirando pela boca de forma um pouco mais profunda que o habitual, sem esforço excessivo. Compare pontos simétricos e ouça um ciclo respiratório completo em cada ponto.</i>'},
+
+{id:16, tema:"Ausculta pulmonar", fonte:"Porto & Porto · Tórax",
+ stem:'O som normal ouvido na maior parte dos campos pulmonares, suave, com a inspiração mais longa e evidente que a expiração, é o:',
+ alts:[
+  {t:'Murmúrio vesicular.', w:''},
+  {t:'Som brônquico (tubular).', w:'O brônquico é intenso e áspero, ouvido sobre a traqueia e grandes vias aéreas.'},
+  {t:'Sibilo.', w:'Sibilo é ruído adventício (anormal), musical e agudo.'},
+  {t:'Estridor.', w:'Estridor é ruído anormal de obstrução da via aérea alta.'}
+ ], correta:0,
+ why:'Sons normais: <b>murmúrio vesicular</b> (suave, inspiração mais longa, na maior parte do pulmão); <b>broncovesicular</b> (intermediário, inspiração e expiração parecidas, regiões paraesternais superiores e entre as escápulas); <b>brônquico ou tubular</b> (intenso, áspero, sobre a traqueia).'},
+
+{id:17, tema:"Ausculta pulmonar", fonte:"Porto & Porto · Tórax",
+ stem:'Na periferia do pulmão, onde deveria haver murmúrio vesicular, o enfermeiro ausculta um som de característica <strong>brônquica</strong> (sopro tubário). Isso pode sugerir:',
+ alts:[
+  {t:'Pulmão normal.', w:'Na periferia o normal é murmúrio vesicular, não som brônquico.'},
+  {t:'Pneumotórax.', w:'No pneumotórax o som some (murmúrio abolido), não fica brônquico.'},
+  {t:'Consolidação pulmonar.', w:''},
+  {t:'Obstrução da via aérea superior.', w:'Isso dá estridor, ouvido mais na inspiração.'}
+ ], correta:2,
+ why:'O pulmão consolidado conduz o som das vias aéreas maiores até a parede: ouve-se <b>som brônquico onde deveria ser vesicular</b>, o chamado <b>sopro tubário</b>. Combina com FTV aumentado e macicez.'},
+
+{id:18, tema:"Ausculta pulmonar", fonte:"Porto & Porto · Tórax",
+ stem:'Na ausculta, o enfermeiro ouve sons <strong>descontínuos</strong>, breves, semelhantes a pequenos <strong>estalos</strong>. O ruído adventício é:',
+ alts:[
+  {t:'Sibilos.', w:'Sibilos são contínuos e musicais (assobio).'},
+  {t:'Roncos.', w:'Roncos são contínuos e graves.'},
+  {t:'Atrito pleural.', w:'Atrito é áspero, de raspagem.'},
+  {t:'Estertores (crepitantes) finos.', w:''}
+ ], correta:3,
+ why:'<b>Estertores finos</b> = sons breves, descontínuos, como pequenos estalos. Aparecem em alterações alveolares ou intersticiais, como edema pulmonar e algumas pneumonias. Macete: <b>estertor = estalo</b>.'},
+
+{id:19, tema:"Ausculta pulmonar", fonte:"Porto & Porto · Tórax",
+ stem:'Paciente asmático em crise. Na ausculta, ruídos <strong>contínuos, musicais e agudos</strong>, mais evidentes na <strong>expiração</strong>. Esse achado é o:',
+ alts:[
+  {t:'Sibilo, por estreitamento das vias aéreas.', w:''},
+  {t:'Estertor fino, por alteração alveolar.', w:'Estertor é descontínuo, tipo estalo, não musical.'},
+  {t:'Atrito pleural, por inflamação da pleura.', w:'Atrito é áspero, de raspagem, não musical.'},
+  {t:'Estridor, por alteração dos alvéolos.', w:'Estridor é da via aérea superior e predomina na inspiração.'}
+ ], correta:0,
+ why:'<b>Sibilos</b> = musicais, geralmente agudos, mais na expiração, por <b>estreitamento das vias aéreas</b> (como na asma). Macete: <b>sibilo = assobio</b>.'},
+
+{id:20, tema:"Ausculta pulmonar", fonte:"Porto & Porto · Tórax",
+ stem:'Durante a ausculta, sons <strong>graves</strong>, parecidos com um ronco, que <strong>mudam depois que o paciente tosse</strong>. Esse achado é mais compatível com:',
+ alts:[
+  {t:'Estertores finos por edema pulmonar.', w:'Estertores finos são estalos e não mudam com a tosse.'},
+  {t:'Roncos, por secreção nas vias aéreas maiores.', w:''},
+  {t:'Sibilos por consolidação.', w:'Sibilos são agudos e ligados a estreitamento, não a consolidação.'},
+  {t:'Atrito pleural.', w:'Atrito é de raspagem e não muda com a tosse.'}
+ ], correta:1,
+ why:'<b>Roncos</b> = sons graves, ligados a <b>secreção nas vias aéreas maiores</b>. Como a tosse mexe na secreção, eles <b>podem mudar depois de tossir</b>. Macete: <b>ronco = som grave = secreção</b>.'},
+
+{id:21, tema:"Ausculta pulmonar", fonte:"Porto & Porto · Tórax",
+ stem:'Ruído áspero, semelhante a duas superfícies se esfregando, causado pelo deslizamento de pleuras inflamadas:',
+ alts:[
+  {t:'Murmúrio vesicular.', w:'Murmúrio vesicular é o som normal do pulmão.'},
+  {t:'Sibilo.', w:'Sibilo é musical, de via aérea estreitada.'},
+  {t:'Atrito pleural.', w:''},
+  {t:'Sopro tubário.', w:'Sopro tubário é som brônquico na periferia (consolidação).'}
+ ], correta:2,
+ why:'<b>Atrito pleural</b> = ruído áspero, como raspagem, produzido pelo <b>deslizamento das pleuras inflamadas</b>. Macete: <b>atrito = raspagem = pleura</b>.'},
+
+{id:22, tema:"Ausculta pulmonar", fonte:"Porto & Porto · Tórax",
+ stem:'Criança engasgada com som agudo e alto, predominante na <strong>inspiração</strong>, audível até sem estetoscópio. Esse ruído é o:',
+ alts:[
+  {t:'Ronco.', w:'Ronco é grave e ligado a secreção.'},
+  {t:'Estridor, por obstrução da via aérea superior.', w:''},
+  {t:'Estertor fino.', w:'Estertor fino é estalo, de alvéolo.'},
+  {t:'Sibilo expiratório.', w:'Sibilo predomina na expiração e vem das vias aéreas menores.'}
+ ], correta:1,
+ why:'<b>Estridor</b> = som geralmente agudo, <b>predomina na inspiração</b>, ligado à <b>obstrução da via aérea superior</b> (laringe, traqueia). Pode indicar <b>emergência</b>.'},
+
+{id:23, tema:"Coração", fonte:"Porto & Porto · Tórax",
+ stem:'A <strong>primeira bulha (B1)</strong> corresponde principalmente:',
+ alts:[
+  {t:'Ao fechamento das valvas aórtica e pulmonar.', w:'Isso é a B2.'},
+  {t:'À abertura das valvas aórtica e pulmonar.', w:'A abertura das valvas normalmente não produz som.'},
+  {t:'Ao fechamento das valvas mitral e tricúspide, marcando o início da sístole.', w:''},
+  {t:'À contração dos músculos respiratórios.', w:'Bulhas são sons do coração.'}
+ ], correta:2,
+ why:'<b>B1</b> = fechamento das valvas <b>mitral e tricúspide</b> (atrioventriculares) → <b>início da sístole</b>. <b>B2</b> = fechamento das valvas <b>aórtica e pulmonar</b> → <b>início da diástole</b>. Macete: B1 começa a sístole; B2 começa a diástole.'},
+
+{id:24, tema:"Coração", fonte:"Porto & Porto · Tórax",
+ stem:'A <strong>segunda bulha (B2)</strong> está relacionada principalmente:',
+ alts:[
+  {t:'Ao fechamento das valvas mitral e tricúspide.', w:'Isso é a B1.'},
+  {t:'À contração do átrio no fim da diástole.', w:'A contração atrial não é a B2.'},
+  {t:'À abertura das valvas aórtica e pulmonar.', w:'É o fechamento delas, não a abertura.'},
+  {t:'Ao fechamento das valvas aórtica e pulmonar, marcando o início da diástole.', w:''}
+ ], correta:3,
+ why:'<b>B2</b> = fechamento das valvas <b>aórtica e pulmonar</b> (semilunares), no fim da sístole e <b>início da diástole</b>. Pegadinha clássica: trocar “fechamento” por “abertura”.'},
+
+{id:25, tema:"Coração", fonte:"Porto & Porto · Tórax",
+ stem:'Na figura, o paciente está de frente para você: a direita dele aparece do seu lado esquerdo. Qual alternativa relaciona corretamente os números aos focos de ausculta cardíaca?',
+ img:{src:figFocos(false), cap:"Focos de ausculta, sem os nomes. Toque para ampliar."},
+ imgFull:{src:figFocos(true), cap:"Os cinco focos com os nomes."},
+ alts:[
+  {t:'1 aórtico · 2 pulmonar · 3 Erb · 4 tricúspide · 5 mitral', w:''},
+  {t:'1 pulmonar · 2 aórtico · 3 Erb · 4 tricúspide · 5 mitral', w:'Trocou os lados. O aórtico fica à DIREITA do paciente (2º espaço), que aparece à sua esquerda no desenho.'},
+  {t:'1 aórtico · 2 pulmonar · 3 Erb · 4 mitral · 5 tricúspide', w:'O mitral é o da linha hemiclavicular (5); o tricúspide fica junto ao esterno, embaixo (4).'},
+  {t:'1 aórtico · 2 pulmonar · 3 tricúspide · 4 Erb · 5 mitral', w:'Erb é o 3º espaço junto ao esterno (3). O tricúspide é mais embaixo (4).'}
+ ], correta:0,
+ why:'Focos: <b>aórtico</b> 2º espaço intercostal <b>direito</b>, junto ao esterno; <b>pulmonar</b> 2º espaço <b>esquerdo</b>, junto ao esterno; <b>Erb</b> (aórtico acessório) 3º espaço esquerdo, junto ao esterno; <b>tricúspide</b> borda esternal esquerda inferior (4º–5º espaço); <b>mitral</b> 5º espaço esquerdo, na linha hemiclavicular. Macete: <b>A-P-E-T-M</b>.'},
+
+{id:26, tema:"Coração", fonte:"Porto & Porto · Tórax",
+ stem:'Sobre o <strong>ictus cordis</strong> e os sopros, é correto afirmar:',
+ alts:[
+  {t:'O ictus cordis costuma ser palpado no 5º espaço intercostal esquerdo, perto da linha hemiclavicular, e sopros são ruídos de fluxo de sangue turbulento.', w:''},
+  {t:'O ictus cordis é o som normal do fechamento das valvas.', w:'O som do fechamento das valvas são as bulhas. O ictus é o impulso da ponta do coração, visto e palpado.'},
+  {t:'Sopros são vibrações sentidas quando o paciente fala.', w:'Isso é o frêmito toracovocal.'},
+  {t:'O ictus cordis fica no 2º espaço intercostal direito.', w:'Ali é o foco aórtico. O ictus fica na ponta do coração, embaixo e à esquerda.'}
+ ], correta:0,
+ why:'<b>Ictus cordis</b> (impulso apical) = choque da ponta do coração, avaliado na inspeção e palpação; costuma ficar no <b>5º espaço intercostal esquerdo, perto da linha hemiclavicular</b> (mesmo lugar do foco mitral). <b>Sopros</b> = ruídos do <b>fluxo turbulento</b>, descritos por localização, intensidade, momento do ciclo e irradiação.'},
+
+{id:27, tema:"Coração", fonte:"Porto & Porto · Tórax",
+ stem:'Em que foco se ausculta melhor a valva <strong>mitral</strong>?',
+ alts:[
+  {t:'2º espaço intercostal direito, junto ao esterno.', w:'Esse é o foco aórtico.'},
+  {t:'2º espaço intercostal esquerdo, junto ao esterno.', w:'Esse é o foco pulmonar.'},
+  {t:'3º espaço intercostal esquerdo, junto ao esterno.', w:'Esse é o ponto de Erb (aórtico acessório).'},
+  {t:'5º espaço intercostal esquerdo, na linha hemiclavicular.', w:''}
+ ], correta:3,
+ why:'Foco <b>mitral</b> = 5º espaço intercostal esquerdo, na linha hemiclavicular, que coincide com o ictus cordis. Os dois focos de cima (2º espaço) são aórtico (direito) e pulmonar (esquerdo).'},
+
+{id:28, tema:"Caso clínico", fonte:"Estudo de caso", casoTag:CASO_TAG,
+ stem: CASO + 'Qual condição é mais compatível com esse conjunto de achados?',
+ alts:[
+  {t:'Consolidação pulmonar (pneumonia).', w:'Na consolidação o FTV fica aumentado e aparece som brônquico (sopro tubário).'},
+  {t:'Pneumotórax.', w:'No pneumotórax a percussão dá hipersonoridade, não macicez.'},
+  {t:'Derrame pleural.', w:''},
+  {t:'Crise de asma.', w:'A asma dá sibilos espalhados, sem macicez localizada.'}
+ ], correta:2,
+ why:'Líquido entre a pleura e o pulmão: <b>abafa a vibração</b> (FTV ↓), <b>dá som seco</b> (macicez), <b>abafa o som respiratório</b> (murmúrio ↓) e <b>diminui a expansão</b> daquele lado. Quatro achados que apontam para <b>derrame pleural</b>.'},
+
+{id:29, tema:"Caso clínico", fonte:"Estudo de caso", casoTag:CASO_TAG,
+ stem: CASO + 'Se, em vez disso, na mesma região houvesse macicez com <strong>FTV aumentado</strong> e <strong>som brônquico (sopro tubário)</strong>, a hipótese mais provável seria:',
+ alts:[
+  {t:'Consolidação pulmonar.', w:''},
+  {t:'Derrame pleural.', w:'No derrame o FTV diminui; aqui ele aumentou.'},
+  {t:'Pneumotórax.', w:'Pneumotórax dá hipersonoridade e FTV diminuído.'},
+  {t:'Pulmão normal.', w:'Macicez e sopro tubário não são normais.'}
+ ], correta:0,
+ why:'Consolidação = pulmão “sólido” com brônquio aberto: <b>macicez</b> + <b>FTV aumentado</b> + <b>som brônquico na periferia</b> (sopro tubário), às vezes com estertores. Compare com o derrame: macicez também, mas FTV e murmúrio <b>diminuídos</b>.'},
+
+{id:30, tema:"Caso clínico", fonte:"Estudo de caso", casoTag:CASO_TAG,
+ stem: CASO + 'E se, depois de um trauma, um hemitórax tivesse <strong>hipersonoridade</strong>, FTV diminuído e murmúrio vesicular abolido?',
+ alts:[
+  {t:'Derrame pleural.', w:'Derrame dá macicez, não hipersonoridade.'},
+  {t:'Consolidação pulmonar.', w:'Consolidação dá macicez e FTV aumentado.'},
+  {t:'Bronquite com roncos.', w:'Roncos não causam hipersonoridade nem abolem o murmúrio.'},
+  {t:'Pneumotórax.', w:''}
+ ], correta:3,
+ why:'Ar no espaço pleural: <b>hipersonoridade</b> (mais ar), <b>FTV diminuído</b> e <b>murmúrio abolido</b> (o ar afasta o pulmão da parede). Tabela-resumo: <b>derrame</b> = macicez, FTV ↓, MV ↓ · <b>consolidação</b> = macicez, FTV ↑, sopro tubário · <b>pneumotórax</b> = hipersonoridade, FTV ↓, MV abolido.'}
+];
+
+const LEMBRETES = {
+  1:"Inspeção estática = tórax parado (forma, simetria, cicatrizes). Dinâmica = respirando (frequência, ritmo, amplitude, expansão, musculatura acessória, tiragem).",
+  2:"Tórax em tonel = ↑ diâmetro anteroposterior (DPOC, enfisema).",
+  3:"Pectus carinatum = peito em quilha (projetado). Pectus excavatum = afundado.",
+  4:"Tiragem = retração da parede do tórax na inspiração, sinal de esforço.",
+  5:"Kussmaul = respiração profunda, ligada à acidose metabólica.",
+  6:"Baqueteamento digital: doenças crônicas (pulmão, coração). Sozinho não dá diagnóstico.",
+  7:"FTV = vibração da voz (“trinta e três”) sentida com a mão, comparando os lados.",
+  8:"Consolidação ↑ FTV. Ar ou líquido na pleura ↓ FTV.",
+  9:"Expansibilidade: mãos simétricas; diminuída de um lado = pneumotórax, derrame, obstrução brônquica.",
+  10:"Palpação do tórax: expansibilidade, sensibilidade, deformidades e FTV.",
+  11:"Pulmão normal na percussão = som claro pulmonar.",
+  12:"Hipersonoridade = excesso de ar (enfisema, pneumotórax).",
+  13:"Macicez = denso ou líquido (derrame, consolidação).",
+  14:"Timpanismo = som musical, sobre o estômago.",
+  15:"Ausculta: respirando pela boca, um pouco mais fundo, pontos simétricos, ciclo completo em cada ponto, sobre a pele.",
+  16:"Murmúrio vesicular (periferia, suave) · broncovesicular (intermediário) · brônquico (traqueia, áspero).",
+  17:"Som brônquico na periferia = sopro tubário = consolidação.",
+  18:"Estertor = estalo, descontínuo (alvéolo/interstício: edema, pneumonia).",
+  19:"Sibilo = assobio, musical, expiratório = estreitamento (asma).",
+  20:"Ronco = grave = secreção nas vias maiores; muda com a tosse.",
+  21:"Atrito pleural = raspagem = pleuras inflamadas.",
+  22:"Estridor = agudo, inspiratório, via aérea superior. Emergência.",
+  23:"B1 = fecha mitral e tricúspide = início da sístole.",
+  24:"B2 = fecha aórtica e pulmonar = início da diástole.",
+  25:"Focos A-P-E-T-M: aórtico 2º EIC D; pulmonar 2º EIC E; Erb 3º EIC E; tricúspide borda esternal E inferior; mitral 5º EIC E na hemiclavicular.",
+  26:"Ictus cordis: 5º EIC E perto da hemiclavicular. Sopro = fluxo turbulento.",
+  27:"Foco mitral = 5º EIC E, linha hemiclavicular (onde fica o ictus).",
+  28:"Derrame pleural = macicez + FTV ↓ + murmúrio ↓ + expansão ↓.",
+  29:"Consolidação = macicez + FTV ↑ + sopro tubário.",
+  30:"Pneumotórax = hipersonoridade + FTV ↓ + murmúrio abolido."
+};
+
+const ZOA_OK = [
+  "Isso! Murmúrio vesicular presente.",
+  "Acertou na mosca.",
+  "Som claro pulmonar de tanto acertar.",
+  "Expansibilidade simétrica. Perfeito.",
+  "Mandou bem. Próxima!",
+  "Certíssimo. B1 e B2 normofonéticas.",
+  "Boa! Sem ruídos adventícios.",
+  "Perfeito. Segue o plantão.",
+  "Acertou. Eupneica e tranquila.",
+  "Isso aí, enfermeira!"
+];
+const ZOA_NO = [
+  "Ops. Melhor errar aqui do que na prova.",
+  "Quase. Lê a explicação com calma.",
+  "Essa deu sibilo. Respira e segue.",
+  "Errou, mas agora você não esquece.",
+  "Calma, a professora não viu.",
+  "Caiu na pegadinha. Todo mundo cai.",
+  "Não foi dessa vez. Guarda essa.",
+  "Errar no simulado é de graça.",
+  "Tropeçou. Levanta que tem mais.",
+  "Macicez na resposta. Bora corrigir."
+];
+const MARCOS = {
+  3:"🔥 Três seguidas.",
+  5:"🔥 Cinco na sequência. Tá voando.",
+  7:"😎 Sete seguidas. Murmúrio vesicular presente.",
+  10:"🏆 Dez seguidas. Expansibilidade simétrica.",
+  15:"🚀 Quinze seguidas. Isso é plantão de respeito.",
+  20:"👑 Vinte seguidas. A prova que lute."
+};
+
+const LETRAS = ["A","B","C","D"];
+const TEMAS = ["Inspeção","Palpação","Percussão","Ausculta pulmonar","Coração","Caso clínico"];
+const KEY = "simulado-torax-enf-itauna-v1";
+const SUB0 = "Semiologia · 4º período";
+const CLASSICAS = [8,12,19,24,28];
+return {BANCO, LEMBRETES, TEMAS, CLASSICAS, ZOA_OK, ZOA_NO, MARCOS, KEY, CASO_TAG};
+})();
+
+const LETRAS = ["A","B","C","D"];
+const THEME_KEY = "simulado-semiologia-enf-itauna-v1-tema";
+const MAT_KEY = "simulado-semiologia-enf-itauna-materia";
+const KEY_TUDO = "simulado-semiologia-tudo-enf-itauna-v1";
+const SUB_INTRO = "Enfermagem · 4º período";
+const ORDEM_MAT = ["sem","sv","tx"];
+const HASH = {sem:"abdome", sv:"sinais-vitais", tx:"torax", tudo:"tudo"};
+const MAT = {}, LEMBRETES = {}, POR_ID = {};
+function registra(chave, off, d, nome, curto){
+  d.BANCO.forEach(q=>{
+    q.id += off; q.mat = chave;
+    if(!q.casoTag && q.stem.indexOf('class="caso"') >= 0) q.casoTag = d.CASO_TAG;
+    POR_ID[q.id] = q;
+  });
+  Object.keys(d.LEMBRETES).forEach(k=>{ LEMBRETES[+k + off] = d.LEMBRETES[k]; });
+  MAT[chave] = {nome, curto, BANCO:d.BANCO, TEMAS:d.TEMAS, CLASSICAS:d.CLASSICAS.map(i=>i+off),
+                ZOA_OK:d.ZOA_OK, ZOA_NO:d.ZOA_NO, MARCOS:d.MARCOS, KEY:d.KEY};
+}
+registra("sem", 0,   D_SEM, "Abdome, locomotor e neuro", "");
+registra("sv",  100, D_SV,  "Sinais vitais", "Sinais vitais");
+registra("tx",  200, D_TX,  "Tórax", "Tórax");
+const TODAS = ORDEM_MAT.flatMap(k=>MAT[k].BANCO);
+
+let MODO = "sem", BANCO = [], TEMAS = [], KEY = "", SUB0 = "", CLASSICAS = [], MARCOS = {};
+function tk(q){ return MODO === "tudo" ? q.mat + "|" + q.tema : q.tema; }
+function rotulo(k){
+  const i = k.indexOf("|");
+  if(i < 0) return k;
+  const c = MAT[k.slice(0,i)].curto;
+  return (c ? c + " · " : "") + k.slice(i+1);
+}
+function escolheMateria(m){
+  if(m !== "tudo" && !MAT[m]) m = "sem";
+  MODO = m;
+  if(m === "tudo"){
+    BANCO = TODAS; KEY = KEY_TUDO; SUB0 = "Tudo junto · 3 matérias";
+    TEMAS = ORDEM_MAT.flatMap(k=>MAT[k].TEMAS.map(t=>k+"|"+t));
+    CLASSICAS = [MAT.sem.CLASSICAS[0], MAT.sem.CLASSICAS[3], MAT.sv.CLASSICAS[1], MAT.sv.CLASSICAS[3], MAT.tx.CLASSICAS[4]];
+    MARCOS = MAT.sem.MARCOS;
+  } else {
+    const d = MAT[m];
+    BANCO = d.BANCO; KEY = d.KEY; SUB0 = d.nome; TEMAS = d.TEMAS; CLASSICAS = d.CLASSICAS; MARCOS = d.MARCOS;
+  }
+  document.querySelectorAll(".mat").forEach(x=>{ const on = x.dataset.m === m; x.classList.toggle("on", on); x.querySelector("input").checked = on; });
+  document.querySelectorAll("[data-mat]").forEach(x=>{ x.hidden = x.dataset.mat !== m; });
+  document.querySelectorAll("[data-cheat]").forEach(x=>{ x.hidden = !(m === "tudo" || x.dataset.cheat === m); });
+  document.getElementById("cheatBox").classList.toggle("tudo", m === "tudo");
+  document.getElementById("startBtn").textContent = "Bora, Nayane. " + BANCO.length + " questões.";
+  try{ localStorage.setItem(MAT_KEY, m); }catch(e){}
+  try{ if(location.hash !== "#" + HASH[m]) history.replaceState(null, "", "#" + HASH[m]); }catch(e){}
+  montaIntro();
+}
+function materiaDoHash(){
+  const h = decodeURIComponent(location.hash.replace("#","")).toLowerCase();
+  return Object.keys(HASH).find(k => HASH[k] === h) || null;
+}
+function ligaMaterias(){
+  document.querySelectorAll(".mat input").forEach(r => r.addEventListener("change", ()=>{ if(r.checked) escolheMateria(r.value); }));
+  window.addEventListener("hashchange", ()=>{ const m = materiaDoHash(); if(m && m !== MODO && !scIntro.hidden) escolheMateria(m); });
+  document.getElementById("homeBtn").addEventListener("click", ()=>{ escondeProf(); mostra("intro"); });
+  document.getElementById("homeBtn2").addEventListener("click", ()=>{ mostra("intro"); });
+  let ini = materiaDoHash();
+  if(!ini){ try{ ini = localStorage.getItem(MAT_KEY); }catch(e){} }
+  escolheMateria(ini || "sem");
+}
 
 let S = null;
 
@@ -1079,7 +2066,7 @@ function novoEstado(pool, shuffle, instant){
     i: 0, respostas: {}, instant: instant, shuffle: shuffle, started: Date.now()
   };
 }
-function byId(id){ return BANCO.find(q=>q.id===id); }
+function byId(id){ return POR_ID[id]; }
 
 function salva(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function carrega(){
@@ -1088,7 +2075,7 @@ function carrega(){
     if(!raw) return null;
     const v = JSON.parse(raw);
     if(!v || !Array.isArray(v.ordem) || !v.ordem.length) return null;
-    if(!v.ordem.every(p => byId(p.id) && p.map.length === byId(p.id).alts.length)) return null;
+    if(!v.ordem.every(p => byId(p.id) && (MODO === "tudo" || byId(p.id).mat === MODO) && p.map.length === byId(p.id).alts.length)) return null;
     return v;
   }catch(e){ return null; }
 }
@@ -1104,10 +2091,10 @@ el("themeBtn").addEventListener("click", ()=>{
   else if(cur === "light") next = "dark";
   else next = window.matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", next);
-  try{ localStorage.setItem(KEY+"-tema", next); }catch(e){}
+  try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
 });
 try{
-  const t = localStorage.getItem(KEY+"-tema");
+  const t = localStorage.getItem(THEME_KEY);
   if(t) document.documentElement.setAttribute("data-theme", t);
 }catch(e){}
 
@@ -1134,8 +2121,9 @@ function mostra(qual){
   scQuiz.hidden  = qual !== "quiz";
   scDone.hidden  = qual !== "done";
   el("counter").hidden = qual !== "quiz";
+  el("homeBtn").hidden = qual === "intro";
   window.scrollTo({top:0, behavior: qual==="intro" ? "auto" : "instant"});
-  if(qual === "intro"){ el("rail").style.width = "0%"; el("subtitle").textContent = SUB0; montaIntro(); }
+  if(qual === "intro"){ el("rail").style.width = "0%"; el("subtitle").textContent = SUB_INTRO; montaIntro(); }
   if(qual === "done"){ el("rail").style.width = "100%"; el("subtitle").textContent = "Gabarito comentado"; }
 }
 
@@ -1151,7 +2139,7 @@ function render(){
   const src = el("qSrc");
   src.textContent = q.fonte;
   src.className = "qsrc" + (q.prof ? " rev" : "");
-  el("qMeta").textContent = q.tema;
+  el("qMeta").textContent = rotulo(tk(q));
   el("qStem").innerHTML = q.stem;
   const fig = el("qFig");
   if(q.img){
@@ -1203,7 +2191,8 @@ function veredito(q, escolhida){
   const acertou = escolhida === q.correta;
   const letraCerta = LETRAS[S.ordem[S.i].map.indexOf(q.correta)];
   const letraSua = LETRAS[S.ordem[S.i].map.indexOf(escolhida)];
-  const zoa = acertou ? ZOA_OK[q.id % ZOA_OK.length] : ZOA_NO[q.id % ZOA_NO.length];
+  const zz = MAT[q.mat];
+  const zoa = acertou ? zz.ZOA_OK[q.id % zz.ZOA_OK.length] : zz.ZOA_NO[q.id % zz.ZOA_NO.length];
   let h = '<div class="verdict '+(acertou?"good":"bad")+'">';
   h += '<div class="top">'+(acertou ? "✓ &nbsp;"+zoa : "✕ &nbsp;"+zoa+" &nbsp;· &nbsp;a correta é a "+letraCerta)+'</div>';
   const seq = acertou ? sequenciaAte(S.i) : 0;
@@ -1272,9 +2261,10 @@ function finaliza(){
     const q = byId(p.id);
     const ok = S.respostas[q.id] === q.correta;
     if(ok) acertos++;
-    if(!porTema[q.tema]) porTema[q.tema] = {ok:0, tot:0};
-    porTema[q.tema].tot++;
-    if(ok) porTema[q.tema].ok++;
+    const k = tk(q);
+    if(!porTema[k]) porTema[k] = {ok:0, tot:0};
+    porTema[k].tot++;
+    if(ok) porTema[k].ok++;
   });
 
   el("scoreBig").textContent = acertos;
@@ -1289,7 +2279,7 @@ function finaliza(){
   else if(pct>=90){ titulo="Isso é domínio da matéria"; frase="<b>"+acertos+" de "+n+"</b>. Está pronta. Usa o tempo que sobrou só para reler os lembretes aqui embaixo."; }
   else if(pct>=75){ titulo="Passou com folga"; frase="<b>"+acertos+" de "+n+"</b>. Base sólida. Ataca as barras vermelhas antes da prova e está resolvido."; }
   else if(pct>=55){ titulo="Tá no caminho"; frase="<b>"+acertos+" de "+n+"</b>. Dá para subir bastante só relendo os temas fracos e refazendo as que errou."; }
-  else if(pct>=35){ titulo="Bora, ainda dá tempo"; frase="<b>"+acertos+" de "+n+"</b>. Lê o gabarito comentado com calma e refaz só as erradas. Rende mais que reler os slides todos."; }
+  else if(pct>=35){ titulo="Bora, ainda dá tempo"; frase="<b>"+acertos+" de "+n+"</b>. Lê o gabarito comentado com calma e refaz só as erradas. Rende mais que reler o material todo."; }
   else { titulo="Respira. Dá para recuperar."; frase="<b>"+acertos+" de "+n+"</b>. Errar aqui é de graça. Lê os lembretes abaixo, depois o gabarito, e refaz. Melhora rápido."; }
   el("scoreTitle").textContent = titulo;
   el("scoreLine").innerHTML = frase;
@@ -1303,11 +2293,11 @@ function finaliza(){
       + '</ul></div>';
   } else {
     const porTemaErro = {};
-    erradas.forEach(q=>{ (porTemaErro[q.tema] = porTemaErro[q.tema] || []).push(q); });
+    erradas.forEach(q=>{ const k = tk(q); (porTemaErro[k] = porTemaErro[k] || []).push(q); });
     caixa.innerHTML = '<div class="lvintro">Você errou <b>'+erradas.length+'</b> '+(erradas.length===1?"questão":"questões")
       + '. Se for decorar uma coisa só antes de entrar na sala, que seja isto:</div>'
       + TEMAS.filter(t=>porTemaErro[t]).map(t=>
-          '<div class="lvgroup"><div class="lvtema">'+t+' <span>'+porTemaErro[t].length+'</span></div><ul class="lvlist">'
+          '<div class="lvgroup"><div class="lvtema">'+rotulo(t)+' <span>'+porTemaErro[t].length+'</span></div><ul class="lvlist">'
           + porTemaErro[t].map(q=>'<li>'+LEMBRETES[q.id]+'</li>').join("")
           + '</ul></div>'
         ).join("");
@@ -1317,11 +2307,20 @@ function finaliza(){
   window.__lembretesTexto = (erradas.length ? erradas : CLASSICAS.map(byId))
     .map(q => "• " + LEMBRETES[q.id]).join("\n");
 
+  let grupoAtual = null;
   el("topicList").innerHTML = TEMAS.filter(t=>porTema[t]).map(t=>{
     const d = porTema[t];
+    let cab = "";
+    const gi = t.indexOf("|");
+    if(gi >= 0 && t.slice(0,gi) !== grupoAtual){
+      grupoAtual = t.slice(0,gi);
+      let gok = 0, gtot = 0;
+      Object.keys(porTema).forEach(k=>{ if(k.indexOf(grupoAtual+"|") === 0){ gok += porTema[k].ok; gtot += porTema[k].tot; } });
+      cab = '<div class="tpgroup"><span>'+MAT[grupoAtual].nome+'</span><span class="tnum">'+gok+'/'+gtot+' · '+Math.round(gok/gtot*100)+'%</span></div>';
+    }
     const p = Math.round(d.ok/d.tot*100);
     const cls = p===100 ? "full" : p<60 ? "weak" : "";
-    return '<div class="tprow"><span class="nm">'+t+'</span><span class="sc">'+d.ok+'/'+d.tot+'</span>'
+    return cab + '<div class="tprow"><span class="nm">'+(gi >= 0 ? t.slice(gi+1) : t)+'</span><span class="sc">'+d.ok+'/'+d.tot+'</span>'
          + '<span class="bar"><i class="'+cls+'" style="width:'+p+'%"></i></span></div>';
   }).join("");
 
@@ -1332,7 +2331,7 @@ function finaliza(){
     const respondida = r !== undefined;
     const letraCerta = LETRAS[p.map.indexOf(q.correta)];
     const letraSua = respondida ? LETRAS[p.map.indexOf(r)] : "–";
-    const limpo = q.stem.replace(/<span class="caso">[\s\S]*?<\/span>/,"(Caso da idosa com dor nos joelhos) ").replace(/<[^>]+>/g,"");
+    const limpo = q.stem.replace(/<span class="caso">[\s\S]*?<\/span>/,"("+(q.casoTag || "Estudo de caso")+") ").replace(/<[^>]+>/g,"");
     const resumo = limpo.slice(0,110) + (limpo.length>110 ? "…" : "");
     let inner = '';
     if(respondida && !ok){
@@ -1346,7 +2345,7 @@ function finaliza(){
     }
     return '<details class="rq"'+(ok?"":" open")+'>'
       + '<summary><span class="flag '+(!respondida?"skip":ok?"ok":"no")+'">'+(!respondida?"–":ok?"✓":"✕")+'</span>'
-      + '<span class="sum"><span class="t">'+(idx+1)+'. '+resumo+'</span><span class="m">'+q.tema+' · '+q.fonte+'</span></span></summary>'
+      + '<span class="sum"><span class="t">'+(idx+1)+'. '+resumo+'</span><span class="m">'+rotulo(tk(q))+' · '+q.fonte+'</span></span></summary>'
       + '<div class="inner">'+inner+'</div></details>';
   }).join("");
 
@@ -1412,8 +2411,9 @@ document.addEventListener("click", ev => {
 el("zoomClose").addEventListener("click", ()=>{ el("zoomBox").hidden = true; });
 el("zoomBox").addEventListener("click", ev => { if(ev.target.id === "zoomBox") el("zoomBox").hidden = true; });
 
+ligaMaterias();
 mostra("intro");
-window.__BANCO = BANCO;
+window.__BANCO = TODAS;
 }
 </script>
 
